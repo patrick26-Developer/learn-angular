@@ -1,0 +1,15 @@
+<!-- FR : Conteneur visuel de la carte avec bordure, coins arrondis et ombre discrète. | EN: Visual card container with border, rounded corners and subtle shadow. -->
+<div class="rounded-card border border-border-subtle bg-surface-raised shadow-card">
+  <!-- FR : En-tête affiché uniquement si un titre ou des actions sont projetés (empty:hidden). | EN: Header displayed only when a title or actions are projected (empty:hidden). -->
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-5 py-4 empty:hidden">
+    <!-- FR : Slot du titre : l'appelant projette un vrai titre HTML (h2, h3…). | EN: Title slot: the caller projects a real HTML heading (h2, h3...). -->
+    <ng-content select="[cardTitle]" />
+    <!-- FR : Slot des actions de la carte (boutons, liens). | EN: Card actions slot (buttons, links). -->
+    <ng-content select="[cardActions]" />
+  </div>
+  <!-- FR : Corps de la carte avec le contenu libre projeté, masqué s'il est vide. | EN: Card body with projected free content, hidden when empty. -->
+  <div class="px-5 py-5 empty:hidden">
+    <!-- FR : Contenu principal projeté par l'appelant. | EN: Main content projected by the caller. -->
+    <ng-content />
+  </div>
+</div>
