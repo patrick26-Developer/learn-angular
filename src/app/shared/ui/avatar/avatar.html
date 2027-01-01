@@ -1,0 +1,11 @@
+<!-- FR : Conteneur de l'avatar : image de rôle ou masqué si décoratif, avec libellé accessible. | EN: Avatar container: role img or hidden when decorative, with accessible label. -->
+<span [class]="classes()" [attr.role]="decorative() ? null : 'img'" [attr.aria-label]="decorative() ? null : name()" [attr.aria-hidden]="decorative() ? 'true' : null">
+  <!-- FR : Affiche l'image de profil uniquement si une URL est fournie. | EN: Displays the profile image only when a URL is provided. -->
+  @if (imageSrc()) {
+    <!-- FR : Image décorative car le libellé accessible est porté par le conteneur. | EN: Decorative image because the accessible label is carried by the container. -->
+    <img [src]="imageSrc()" alt="" class="size-full object-cover" />
+  } @else {
+    <!-- FR : Initiales calculées par InitialsPipe et masquées aux lecteurs d'écran (libellé déjà porté par le conteneur). | EN: Initials computed by InitialsPipe and hidden from screen readers (label already carried by the container). -->
+    <span aria-hidden="true">{{ name() | initials }}</span>
+  }
+</span>
