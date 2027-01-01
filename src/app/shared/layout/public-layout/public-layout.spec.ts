@@ -53,6 +53,8 @@ describe('PublicLayout', () => {
     expect(element.querySelector('footer')).toBeTruthy();
     // FR : Le router-outlet doit afficher les pages enfants. | EN: The router outlet must render child pages.
     expect(element.querySelector('router-outlet')).toBeTruthy();
+    // FR : Le footer doit proposer un lien vers la galerie du design system. | EN: The footer must offer a link to the design system gallery.
+    expect(element.querySelector('footer a[href="/design-system"]')).toBeTruthy();
   });
 
   // FR : Vérifie l'ouverture et la fermeture du menu mobile avec aria-expanded. | EN: Checks opening and closing the mobile menu with aria-expanded.
