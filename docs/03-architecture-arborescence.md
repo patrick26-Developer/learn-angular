@@ -8,44 +8,69 @@
 
 ```text
 learn-angular/
-├── .angular/                     # cache de build Angular (généré, ignoré par Git)
-├── .vscode/
-│   ├── extensions.json           # extension recommandée : Angular Language Service
-│   ├── launch.json               # configs de débogage F5 (ng serve, ng test)
-│   └── tasks.json                # tâches VS Code (npm start, npm test)
-├── docs/                         # 📚 TOUTE la documentation du projet (ce dossier)
-├── node_modules/                 # dépendances npm (généré, ignoré par Git)
+├── .vscode/                      # extension, debug et tâches VS Code partagées
+├── docs/                         # 📚 TOUTE la documentation du projet
+│   ├── 01-… à 15-…               # 15 guides de référence
+│   ├── JOURNAL.md                # journal de bord (décisions, avancement)
+│   ├── phase-2/                  # guide complet + 7 guides d'étape de la Phase 2
+│   └── journal/                  # modèles et journaux détaillés (Phases 1 et 2)
 ├── public/
 │   └── favicon.ico               # fichiers servis tels quels à la racine web
 ├── src/
 │   ├── app/
 │   │   ├── app.config.server.ts  # providers côté serveur (SSR)
-│   │   ├── app.config.ts         # providers côté navigateur (routeur, hydratation…)
-│   │   ├── app.css               # styles du composant racine (actuellement vide)
-│   │   ├── app.html              # template racine (actuellement placeholder CLI)
-│   │   ├── app.routes.server.ts  # stratégies de rendu serveur par route
-│   │   ├── app.routes.ts         # définitions des routes (actuellement vide)
-│   │   ├── app.spec.ts           # test du composant racine (teste le placeholder)
-│   │   └── app.ts                # composant racine App (classe + métadonnées)
-│   ├── index.html                # page HTML hôte (<app-root>) + metas
+│   │   ├── app.config.ts         # providers navigateur : routeur, inputs liés, hydratation
+│   │   ├── app.html              # template racine : <router-outlet />
+│   │   ├── app.routes.server.spec.ts # tests du pré-rendu et du catch-all 404
+│   │   ├── app.routes.server.ts  # pré-rendu explicite + 404 rendu côté serveur
+│   │   ├── app.routes.spec.ts    # tests de la table de routes (wildcard, aperçus)
+│   │   ├── app.routes.ts         # routes : public, aperçus temporaires, wildcard
+│   │   ├── app.spec.ts           # tests du composant racine
+│   │   ├── app.ts                # composant racine App (<router-outlet />)
+│   │   ├── features/
+│   │   │   ├── auth/
+│   │   │   │   └── auth.routes.ts        # AUTH_ROUTES, vide avant la Phase 3
+│   │   │   ├── coming-soon/              # page provisoire (D-011)
+│   │   │   ├── dashboard/
+│   │   │   │   └── dashboard.routes.ts   # DASHBOARD_ROUTES, vide avant la Phase 5
+│   │   │   ├── design-system/            # galerie /design-system
+│   │   │   ├── home/                     # landing page /
+│   │   │   └── not-found/                # page 404 autonome
+│   │   └── shared/
+│   │       ├── layout/
+│   │       │   ├── auth-layout/          # écran scindé marque / formulaire
+│   │       │   ├── dashboard-layout/     # sidebar, topbar, tiroir mobile
+│   │       │   └── public-layout/        # header, menu mobile, footer
+│   │       ├── pipes/
+│   │       │   ├── initials-pipe.ts      # « Camille Martin » → « CM »
+│   │       │   └── initials-pipe.spec.ts
+│   │       └── ui/                       # 12 composants du kit UI
+│   │           ├── alert/ · avatar/ · badge/ · button/ · card/
+│   │           ├── empty-state/ · input-field/ · password-input/
+│   │           └── progress-bar/ · skeleton/ · spinner/ · stat-card/
+│   ├── index.html                # page HTML hôte (<app-root>), metas, anti-FOUC
 │   ├── main.server.ts            # point d'entrée du bootstrap serveur
 │   ├── main.ts                   # point d'entrée du bootstrap navigateur
 │   ├── server.ts                 # serveur Express 5 + AngularNodeAppEngine (SSR)
-│   └── styles.css                # styles globaux + @import 'tailwindcss'
+│   └── styles.css                # Tailwind v4, tokens clair/sombre, styles de base
 ├── .editorconfig                 # règles d'édition (indentation, fins de ligne)
 ├── .gitignore                    # fichiers exclus du dépôt Git
 ├── .postcssrc.json               # plugin PostCSS Tailwind v4
 ├── .prettierrc                   # règles de formatage Prettier
-├── angular.json                  # configuration de build/serve/test du projet
+├── angular.json                  # build/serve/test + security.allowedHosts
 ├── CONTRIBUTING.md               # guide de contribution
 ├── LICENSE                       # licence MIT
 ├── package-lock.json             # versions verrouillées des dépendances (à committer)
 ├── package.json                  # métadonnées, scripts npm, dépendances
 ├── README.md                     # vitrine du dépôt
 ├── tsconfig.app.json             # config TypeScript de l'application
-├── tsconfig.json                 # config TypeScript de base
+├── tsconfig.json                 # config TypeScript de base (strict)
 └── tsconfig.spec.json            # config TypeScript des tests
 ```
+
+Chaque dossier `shared/ui/<nom>/` contient le composant `.ts`, son template `.html` et son test `.spec.ts` (aucun CSS de composant : tout passe par Tailwind et les tokens globaux). Les mêmes fichiers `.ts` / `.html` / `.spec.ts` existent dans chaque layout et chaque page ; `features/auth/auth.routes.ts` et `features/dashboard/dashboard.routes.ts` sont les seuls fichiers de leurs dossiers respectifs tant que les pages métier ne sont pas créées.
+
+Les dossiers `.angular/`, `node_modules/` et `dist/` sont générés et ignorés par Git.
 
 **Règle d'or** : tout ce qui est du **code d'interface** vit dans `src/`. La **configuration**, la documentation et les scripts vivent à la racine. `node_modules/`, `dist/`, `.angular/` sont **générés** : on ne les modifie jamais à la main et on ne les commite jamais.
 
@@ -78,42 +103,58 @@ learn-angular/
 
 | Fichier | Rôle détaillé | Importé par | À retenir |
 | --- | --- | --- | --- |
-| `src/index.html` | Page HTML hôte : `<app-root></app-root>`, `<base href="/">`, titre, viewport, favicon. | Servie par le serveur de dev / build | À personnaliser : `lang="fr"`, meta description, Open Graph, script anti-FOUC du thème, polices. |
+| `src/index.html` | Page HTML hôte : `<app-root></app-root>`, `<base href="/">`, titre, viewport, favicon, meta description, Open Graph, script anti-FOUC lisant `atelier-angular:theme`. | Servie par le serveur de dev / build | Personnalisé en Phase 1 (`lang="fr"`). |
 | `src/main.ts` | Démarre l'application **dans le navigateur** : `bootstrapApplication(App, appConfig)`. | Chargé par le build navigateur | 5 lignes : on n'y met jamais de logique métier. |
 | `src/main.server.ts` | Démarre l'application **côté serveur** avec la config serveur. | Utilisé par le build SSR | Généré, rarement modifié. |
-| `src/server.ts` | Serveur **Express 5** : sert les fichiers statiques du build navigateur, puis délègue le reste à `AngularNodeAppEngine` (rendu SSR/prerender). Écoute sur `PORT` (4000 par défaut). Point d'extension pour une future API `/api/*`. | `npm run serve:ssr:…` | À comprendre en Phase 6 ; on y ajoutera éventuellement des routes mock Express en bonus. |
-| `src/styles.css` | Point d'entrée CSS global. Contient aujourd'hui `@import 'tailwindcss';`. | `angular.json` → `options.styles` | Deviendra notre **design system** : `@theme`, `@custom-variant dark`, base, utilitaires. |
+| `src/server.ts` | Serveur **Express 5** : sert les fichiers statiques du build navigateur, puis délègue le reste à `AngularNodeAppEngine` (rendu SSR/prerender). Écoute sur `PORT` (4000 par défaut). Point d'extension pour une future API `/api/*`. | `npm run serve:ssr:…` | À comprendre en Phase 6 ; les hôtes acceptés par le moteur SSR sont configurés dans `angular.json` (`security.allowedHosts`). |
+| `src/styles.css` | Point d'entrée CSS global : `@import 'tailwindcss'`, `@custom-variant dark`, tokens sémantiques clair/sombre, `@theme inline`, palette `brand-*`, rayons, ombre et styles de base. | `angular.json` → `options.styles` | Notre **design system** est en place depuis la Phase 1. |
 
 ### 2.3 `src/app/` — le cœur de l'application
 
-| Fichier | Rôle détaillé | Faut-il le modifier ? |
+| Fichier / dossier | Rôle détaillé | État après la Phase 2 / à retenir |
 | --- | --- | --- |
-| `app.ts` | Composant racine `App` : `selector: 'app-root'`, `imports: [RouterOutlet]`, `templateUrl: './app.html'`. Contient un signal `title` d'exemple. | **Oui** : on gardera une classe minimale (`imports: [RouterOutlet]`) et on supprimera `title` quand le placeholder partira. |
-| `app.html` | **Placeholder CLI de 353 lignes** (logo SVG, styles inline, liens). Contient déjà `<router-outlet />` tout en bas. | **Oui, à remplacer** par un template minuscule : `<router-outlet />` (les layouts publics/auth/dashboard géreront la coquille). Le placeholder est le fichier « inutile » n°1. |
-| `app.css` | Styles du composant racine. **Vide (0 octet).** | Inutile aujourd'hui. On peut le garder vide (inoffensif) ou supprimer la ligne `styleUrl` et le fichier. Décision : le **supprimer** en Phase 1 si le composant racine n'a aucun style propre. |
-| `app.spec.ts` | Tests du composant racine. Aujourd'hui : « should create the app » + « should render title » qui attend `Hello, learn-angular`. | **Oui** : le second test **cassera** dès qu'on remplace `app.html`. À réécrire en Phase 1 (tester que l'app se crée et contient un `<router-outlet>`). |
-| `app.config.ts` | Providers globaux côté navigateur : `provideBrowserGlobalErrorListeners()`, `provideRouter(routes)`, `provideClientHydration()`. | **Oui** : on y ajoutera `withComponentInputBinding()`, `withInMemoryScrolling(...)`, puis `provideHttpClient(...)` en Phase 4/5. |
-| `app.config.server.ts` | Fusionne `appConfig` + `provideServerRendering(withRoutes(serverRoutes))`. | Rarement (seulement si on ajoute des providers serveur). |
-| `app.routes.ts` | **Vide** (`export const routes: Routes = []`). C'est ici que le routeur lit l'URL → composant. | **Oui** : c'est le fichier central du routage (voir doc 04). |
-| `app.routes.server.ts` | Stratégie de rendu serveur par route. Aujourd'hui : `{ path: '**', renderMode: RenderMode.Prerender }`. | **Oui, plus tard** (Phase 6) : accueil en `Prerender`, auth/dashboard en `Client`. |
+| `app.ts` | Composant racine `App` minimal : `selector: 'app-root'`, `imports: [RouterOutlet]`, `templateUrl: './app.html'`. | Stable : aucune logique métier ici. |
+| `app.html` | Template racine réduit à `<router-outlet />` (plus le placeholder CLI). | Stable : les layouts publics/auth/dashboard gèrent leur propre coquille. |
+| `app.css` | Styles du composant racine. | **Supprimé en Phase 1** : tous les styles passent par Tailwind et `src/styles.css`. |
+| `app.spec.ts` | 2 tests : création de `App`, présence de `<router-outlet>` et absence du placeholder. | Stable. |
+| `app.config.ts` | Providers navigateur : `provideBrowserGlobalErrorListeners()`, `provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling(...))`, `provideClientHydration()`. | À compléter en Phase 4/5 (`provideHttpClient`, providers mock). |
+| `app.config.server.ts` | Fusionne `appConfig` + `provideServerRendering(withRoutes(serverRoutes))`. | Rarement modifié (seulement pour un provider serveur). |
+| `app.routes.ts` | Table de routage actuelle : branche publique (`PublicLayout` + `Home`, `ComingSoon` sur `auth/login` et `auth/register`, `DesignSystem`), aperçus temporaires des layouts, wildcard `'**'` en dernier. | **Évolue en Phase 3/5** : brancher `/auth` et `/dashboard`, retirer les aperçus temporaires. |
+| `app.routes.spec.ts` | 4 tests : wildcard en dernier avec titre, pages publiques + galerie, routes d'aperçu, tableaux de routes de domaine vides en Phase 2. | À adapter quand `/auth` et `/dashboard` seront branchés. |
+| `app.routes.server.ts` | 9 entrées `RenderMode.Prerender` (pages statiques et aperçus, dont la redirection du dashboard) puis catch-all `'**'` en `RenderMode.Server` avec `status: 404`. | **À faire évoluer en Phase 3/6** vers `Client` pour l'auth et le dashboard. |
+| `app.routes.server.spec.ts` | 3 tests : catch-all `Server` 404 en dernier, liste exacte des chemins pré-rendus, aucun `status` sur une route `Prerender`. | À maintenir à chaque changement de route. |
+| `features/home/` | Landing page publique `/` : hero, fonctionnalités, parcours, FAQ, CTA. | Livrée en Phase 1. |
+| `features/coming-soon/` | Page provisoire lisant `pageTitle` et `phase` via `withComponentInputBinding()`. Sert sur `/auth/login`, `/auth/register` et dans les aperçus. | **Temporaire (D-011)** : remplacée par les vraies pages en Phase 3. |
+| `features/design-system/` | Galerie `/design-system` : 7 sections, démos interactives, liens vers les aperçus. | Livrée en Phase 2, accessible depuis le footer public. |
+| `features/not-found/` | Page 404 autonome, sans layout, avec un seul `h1` et deux liens de sortie. | Livrée en Phase 2. |
+| `features/auth/auth.routes.ts` | Tableau `AUTH_ROUTES` vide, prêt pour `loadChildren`. | **À remplir en Phase 3** (5 écrans d'auth). |
+| `features/dashboard/dashboard.routes.ts` | Tableau `DASHBOARD_ROUTES` vide, prêt pour `loadChildren`. | **À remplir en Phase 5** (Overview, Profile, Settings). |
+| `shared/layout/public-layout/` | Header collant, navigation mobile accessible, `<router-outlet />`, footer 4 colonnes (lien vers `/design-system`). | Livré en Phase 1, complété en Phase 2. |
+| `shared/layout/auth-layout/` | Écran scindé marque (desktop) / formulaire (`max-w-md`), lien d'évitement, aucun `h1`. | Livré en Phase 2, prévisualisable via `/design-system/preview/auth`. |
+| `shared/layout/dashboard-layout/` | Sidebar 260 px, topbar, tiroir mobile modal accessible, liens relatifs, utilisateur de démo, déconnexion provisoire. | Livré en Phase 2, prévisualisable via `/design-system/preview/dashboard/**`. |
+| `shared/pipes/initials-pipe.ts` | Pipe pur `initials` : « Camille Martin » → « CM ». | Livré en Phase 2, utilisé par `Avatar`. |
+| `shared/ui/*` | 12 composants présentationnels standalone : `alert`, `avatar`, `badge`, `button`, `card`, `empty-state`, `input-field`, `password-input`, `progress-bar`, `skeleton`, `spinner`, `stat-card`. Chaque dossier contient `.ts`, `.html`, `.spec.ts`. | `Button`/`Spinner` en Phase 1, les 10 autres en Phase 2. `PasswordStrength`/`OtpInput` arriveront en Phase 3, `ToastContainer`/`Modal` en Phase 5. |
 
 ---
 
-## 3. Y a-t-il des fichiers inutiles ? (bilan honnête)
+## 3. Y a-t-il des fichiers inutiles ? (bilan après la Phase 2)
 
 | Élément | Verdict | Action |
 | --- | --- | --- |
-| Contenu de `app.html` (placeholder 353 lignes, styles inline) | ❌ Inutile pour notre produit | Remplacer par `<router-outlet />` en Phase 1. |
-| `app.css` vide | ⚪ Inutile mais inoffensif | Supprimer (et retirer `styleUrl: './app.css'`) ou garder vide ; décision Phase 1 : suppression. |
-| Deuxième test de `app.spec.ts` (« should render title ») | ❌ Obsolète dès le nouveau template | Réécrire le test en Phase 1. |
-| `title = signal('learn-angular')` dans `app.ts` | ❌ Démo du scaffold | Supprimer. |
-| `src/main.server.ts`, `src/server.ts`, `app.config.server.ts`, `app.routes.server.ts` | ✅ Utiles (SSR) — pas du poids mort | **Conserver.** Ils servent au rendu hybride (doc 09). On les ajustera, on ne les supprime pas. |
+| Placeholder de `app.html` (353 lignes) | ✅ Supprimé en Phase 1 | Remplacé par `<router-outlet />`. |
+| `app.css` vide, `title = signal('learn-angular')` | ✅ Supprimés en Phase 1 | Aucun reste du scaffold. |
+| Ancien test « should render title » | ✅ Réécrit en Phase 1 | Deux tests utiles : création + `<router-outlet>`. |
+| `src/main.server.ts`, `src/server.ts`, `app.config.server.ts`, `app.routes.server.ts` | ✅ Utiles (SSR) — désormais actifs | **Conserver.** Ils produisent le pré-rendu et le vrai 404 serveur (doc 09). |
+| `features/coming-soon/` | 🟡 Temporaire mais utile | Conservé jusqu'en Phase 3 (D-011), puis remplacé par `Login`/`Register` et les autres écrans. |
+| Routes `/design-system/preview/**` et liens de la galerie | 🟡 Temporaires mais utiles | Conservés jusqu'en Phase 3/5 (D-013) pour visualiser les layouts sans fausses pages métier. |
+| `features/auth/auth.routes.ts` et `features/dashboard/dashboard.routes.ts` | 🟡 Vides volontairement | À remplir en Phase 3 pour l'auth et en Phase 5 pour le dashboard. |
+| `shared/ui/input-field` et `password-input` en `model()` simple | 🟡 Présentationnels (D-017) | À migrer vers Signal Forms en Phase 3. |
 | `.angular/`, `node_modules/`, `dist/` | ⚙️ Générés | Ne pas versionner, ne pas éditer. |
 | `public/favicon.ico` | 🟡 À remplacer plus tard | Garder en attendant un favicon « Atelier Angular ». |
 | `docs/`, `LICENSE`, `CONTRIBUTING.md` | ✅ Essentiels | À maintenir. |
-| `zone.js` | ✅ Déjà absent (zoneless par défaut depuis v21) | Rien à faire : ne pas le réintroduire. |
+| `zone.js` | ✅ Absent (zoneless par défaut) | Ne pas le réintroduire. |
 
-**Conclusion** : il n'y a pas de « fichiers cachés inutiles » dans le scaffold, à part le **placeholder `app.html`**, le **`app.css` vide**, le **`title` d'exemple** et le **test associé**. Les fichiers SSR sont conservés car ils font partie de l'apprentissage (Phase 6) et du produit final.
+**Conclusion** : le scaffold est entièrement nettoyé. Les seuls éléments provisoires sont **assumés et tracés par des décisions** (D-011, D-013, D-017) : ils seront retirés ou remplacés en Phase 3/5. Les fichiers SSR, souvent soupçonnés d'être « en trop », sont au contraire le cœur du rendu hybride et du 404 de production.
 
 ---
 
@@ -178,6 +219,8 @@ sequenceDiagram
 
 Nous organisons `src/app/` en **trois zones** aux frontières claires. C'est une architecture « par feature » : chaque dossier regroupe ce qui appartient au même domaine métier.
 
+**Où en est-on après la Phase 2 ?** Sont déjà construits : `shared/ui/` (sauf `password-strength`, `otp-input`, `toast-container` et `modal`), les trois layouts, `shared/pipes/initials-pipe.ts`, `features/home/`, `features/coming-soon/` (temporaire), `features/design-system/`, `features/not-found/`, ainsi que les fichiers de routes `auth.routes.ts` et `dashboard.routes.ts` (vides). Le dossier `core/`, les pages métier `features/auth/*` et `features/dashboard/*` restent à créer aux Phases 3 à 5. L'arborescence ci-dessous montre la **cible complète**.
+
 ```text
 src/app/
 ├── core/                                # 🔒 Singletons applicatifs & logique transverse
@@ -223,7 +266,9 @@ src/app/
 │   │   ├── skeleton/
 │   │   ├── empty-state/
 │   │   ├── stat-card/
-│   │   └── toast-container/
+│   │   ├── progress-bar/
+│   │   ├── toast-container/
+│   │   └── modal/
 │   ├── layout/
 │   │   ├── public-layout/               # navbar publique + <router-outlet/> + footer
 │   │   ├── auth-layout/                 # écran scindé marque / formulaire
@@ -232,7 +277,9 @@ src/app/
 │       └── initials-pipe.ts             # « Camille Martin » → « CM »
 ├── features/                            # 🎯 Pages et logique par domaine
 │   ├── home/
-│   │   └── home.{ts,html,css,spec.ts}   # page vitrine /
+│   │   └── home.{ts,html,spec.ts}       # page vitrine / (livrée Phase 1)
+│   ├── design-system/
+│   │   └── design-system.{ts,html,spec.ts} # galerie /design-system (Phase 2)
 │   ├── auth/
 │   │   ├── auth.routes.ts               # routes enfants de /auth (lazy)
 │   │   ├── login/                       # /auth/login
@@ -246,7 +293,7 @@ src/app/
 │   │   ├── profile/                     # /dashboard/profile
 │   │   └── settings/                    # /dashboard/settings
 │   └── not-found/
-│       └── not-found.{ts,html,css}      # page 404 (wildcard **)
+│       └── not-found.{ts,html,spec.ts}  # page 404 (wildcard **) (Phase 2)
 ├── app.ts / app.html                    # coquille racine : <router-outlet />
 ├── app.config.ts                        # providers navigateur
 ├── app.config.server.ts                 # providers serveur
@@ -300,13 +347,13 @@ Pourquoi ces règles ? Pour éviter le « plat de spaghettis » : on peut suppri
 
 L'ordre dans lequel nous allons créer les dossiers (détails en [Phase 1 → 7](./11-parcours-apprentissage.md)) :
 
-1. **Phase 1** : `styles.css` (tokens), `app.html` → `<router-outlet />`, `shared/ui/button`, `shared/layout/public-layout`, `features/home`, `app.routes.ts`, `app.routes.server.ts`.
-2. **Phase 2** : `shared/layout/auth-layout`, `dashboard-layout`, `shared/ui/*` (input, alert, card, badge…), `features/not-found`, `features/auth/auth.routes.ts`, `features/dashboard/dashboard.routes.ts` (routes vides ou coquilles).
-3. **Phase 3** : pages d'auth + composants de formulaire (`input-field`, `password-input`, `password-strength`, `otp-input`).
-4. **Phase 4** : `core/models/*`, `core/storage`, `core/mock/*`, `core/auth/*`, guards.
-5. **Phase 5** : pages dashboard, `core/theme`, `core/toast`, composants `avatar`, `stat-card`, `skeleton`, `empty-state`, `toast-container`.
-6. **Phase 6** : ajustements SSR (`app.routes.server.ts`), tests, accessibilité, performance.
-7. **Phase 7** : CI, déploiement, release.
+1. **Phase 1** ✅ : `styles.css` (tokens), `app.html` → `<router-outlet />`, `shared/ui/button`, `shared/ui/spinner`, `shared/layout/public-layout`, `features/home`, `app.routes.ts`, `app.routes.server.ts`.
+2. **Phase 2** ✅ : `shared/layout/auth-layout`, `shared/layout/dashboard-layout`, `shared/pipes/initials-pipe.ts`, les 10 composants UI (`card`, `alert`, `badge`, `avatar`, `skeleton`, `empty-state`, `input-field`, `password-input`, `progress-bar`, `stat-card`), `features/not-found`, `features/design-system`, `features/auth/auth.routes.ts`, `features/dashboard/dashboard.routes.ts`, aperçus temporaires et SSR 404.
+3. **Phase 3** : migration `input-field`/`password-input` vers Signal Forms, ajout de `password-strength` et `otp-input`, pages d'auth (`login`, `register`, `otp-verify`, `forgot-password`, `reset-password`), `auth.routes.ts` complété, branchement de `/auth` dans `app.routes.ts` et retrait de `coming-soon`/aperçus.
+4. **Phase 4** : `core/models/*`, `core/storage`, `core/mock/*`, `core/auth/*`, guards, providers dans `app.config.ts`.
+5. **Phase 5** : pages dashboard (`overview`, `profile`, `settings`), `core/theme`, `core/toast`, `shared/ui/toast-container`, `shared/ui/modal`, `dashboard.routes.ts` complété, `DashboardLayout` branché sur `AuthService`.
+6. **Phase 6** : ajustements SSR cible (`app.routes.server.ts` : `Client` pour auth/dashboard), tests, accessibilité, performance.
+7. **Phase 7** : CI, déploiement, `allowedHosts` de production, release.
 
 ---
 
@@ -338,8 +385,8 @@ L'ordre dans lequel nous allons créer les dossiers (détails en [Phase 1 → 7]
 ### `tsconfig.json` (résumé)
 
 - Options TypeScript communes à l'application et aux tests : cible ES2022, `module: preserve`, `isolatedModules`, `noImplicitReturns`, `noPropertyAccessFromIndexSignature`, etc.
-- Options Angular : `strictInjectionParameters`, `strictInputAccessModifiers`.
-- **Constat** : `strict` n'est pas activé explicitement dans le scaffold actuel. En Phase 1, nous ajouterons `"strict": true` (et vérifierons le build) pour bénéficier de `strictNullChecks`, `noImplicitAny`, etc. C'est un choix pédagogique fort : mieux vaut apprendre avec un TypeScript exigeant.
+- Options Angular : `strictInjectionParameters`, `strictInputAccessModifiers` et `strictTemplates`.
+- **`strict: true` est activé depuis la Phase 1** : `strictNullChecks`, `noImplicitAny`, etc. C'est un choix pédagogique fort : mieux vaut apprendre avec un TypeScript exigeant.
 - `tsconfig.app.json` et `tsconfig.spec.json` héritent de cette base (`extends`).
 
 ---
@@ -349,12 +396,13 @@ L'ordre dans lequel nous allons créer les dossiers (détails en [Phase 1 → 7]
 Le template racine de l'application n'a besoin que d'un point d'insertion pour les pages :
 
 ```html
-<!-- src/app/app.html — cible Phase 1 -->
+<!-- src/app/app.html -->
 <router-outlet />
 ```
 
-- Le **layout public** (navbar + footer) et le **layout dashboard** (sidebar + topbar) seront des composants routés qui contiennent **eux-mêmes** un `<router-outlet />` pour leurs pages enfants.
-- C'est le principe des **routes imbriquées** : `App` → `PublicLayout` → `Home`, ou `App` → `DashboardLayout` → `Overview`. Chaque niveaux a son propre outlet.
+- Le **layout public** (navbar + footer), **`AuthLayout`** (panneau de marque + formulaire) et **`DashboardLayout`** (sidebar + topbar + tiroir mobile) sont des composants routés qui contiennent **eux-mêmes** un `<router-outlet />` pour leurs pages enfants.
+- C'est le principe des **routes imbriquées** : `App` → `PublicLayout` → `Home`/`DesignSystem`, `App` → `AuthLayout` → `Login` (Phase 3), ou `App` → `DashboardLayout` → `Overview` (Phase 5). Chaque niveau a son propre outlet.
+- En Phase 2, `AuthLayout` et `DashboardLayout` sont montés temporairement sous `/design-system/preview/**` avec `ComingSoon` (D-013) ; le layout ne change pas quand les vraies pages arrivent.
 - Détail complet : [04 — Routage & navigation](./04-routage-navigation.md).
 
 ---
@@ -362,10 +410,10 @@ Le template racine de l'application n'a besoin que d'un point d'insertion pour l
 ## 🧪 À faire
 
 1. Ouvrez chaque fichier de `src/` et `src/app/` listé ci-dessus et associez-le à sa ligne du tableau.
-2. Dans `app.routes.ts`, repérez que le tableau `routes` est vide : c'est normal, il sera rempli en Phase 1.
-3. Dans `app.html`, repérez la ligne `<router-outlet />` (tout en bas) et le bloc de styles inline : c'est ce placeholder que nous remplacerons.
+2. Dans `app.routes.ts`, repérez la branche publique, les deux blocs d'aperçu temporaires et la wildcard `'**'` en dernière position.
+3. Dans `app.routes.server.ts` et `angular.json`, repérez les 9 entrées `Prerender`, le catch-all `'**'` en `Server` avec `status: 404` et `security.allowedHosts`.
 4. Dessinez de mémoire l'architecture cible (`core/`, `shared/`, `features/`) et les flèches de dépendance autorisées.
-5. Répondez sans regarder : *Pourquoi `server.ts`, `main.server.ts`, `app.config.server.ts` et `app.routes.server.ts` ne sont-ils pas des fichiers inutiles ?*
+5. Répondez sans regarder : *Pourquoi `server.ts`, `main.server.ts`, `app.config.server.ts` et `app.routes.server.ts` ne sont-ils pas des fichiers inutiles ? Quels fichiers sont temporaires après la Phase 2, et à quelle phase disparaissent-ils ?*
 
 ## 📚 Sources
 

@@ -84,12 +84,12 @@ const VARIANT_CLASSES: Record<AlertVariant, string> = {
 - **Primitifs** : la palette brute (`brand-50…950`, `slate-…`, `emerald-…`). On ne les utilise que pour construire le thème et quelques cas précis.
 - **Sémantiques** : le **rôle** dans l'interface (`surface`, `surface-muted`, `text-strong`, `text-muted`, `border-subtle`, `primary`, `primary-hover`, `danger`…). Les composants utilisent **en priorité les tokens sémantiques** : si demain la marque change de couleur ou le thème sombre s'ajuste, un seul endroit change.
 
-### 3.2 Palette et tokens proposés (à poser en Phase 1 dans `src/styles.css`)
+### 3.2 Palette et tokens (`src/styles.css`, en place depuis la Phase 1)
 
 L'identité d'Atelier Angular s'inspire de l'énergie de la marque Angular (rose → magenta → violet) sur une base neutre froide très lisible.
 
 ```css
-/* src/styles.css — cible Phase 1 (valeurs à ajuster visuellement) */
+/* src/styles.css — extrait des tokens de base (version complète : src/styles.css) */
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -149,7 +149,7 @@ L'identité d'Atelier Angular s'inspire de l'énergie de la marque Angular (rose
 }
 ```
 
-> ⚠️ Les valeurs OKLCH ci-dessus sont **illustratives** : elles seront vérifiées à l'écran (contrastes, cohérence clair/sombre) en Phase 1. On ne code jamais une couleur « au hasard » : chaque token a un rôle et un contraste validé.
+> ℹ️ **État réel** : ces valeurs sont en place dans `src/styles.css` depuis la Phase 1 et les contrastes ont été vérifiés (par exemple `--text-strong` 17,78:1 en clair, `--primary` 5,54:1 avec du texte blanc). Le fichier complet ajoute aussi `--border-strong`, `--primary`, `--primary-hover`, `--primary-active`, `--danger`, `--danger-hover` et `--danger-active`, exposés via `@theme inline`. On ne code jamais une couleur « au hasard » : chaque token a un rôle et un contraste validé.
 
 ### 3.3 Typographie
 
@@ -199,6 +199,8 @@ Tailwind applique les variantes **à partir** d'une largeur. On écrit le style 
 
 ### 4.2 Patterns de layout du projet
 
+> **État après la Phase 2** : `PublicLayout`, `AuthLayout` et `DashboardLayout` sont implémentés (guides [04](./phase-2/04-auth-layout.md) et [05](./phase-2/05-dashboard-layout.md)). Les écrans `Dashboard Overview` et `Tableaux` restent des cibles pour la Phase 5.
+
 | Écran | Mobile (< 768) | Desktop (≥ 1024) |
 | --- | --- | --- |
 | **PublicLayout** | Logo + bouton menu (panneau déroulant), CTA visible, footer en colonnes empilées | Navbar horizontale (logo, ancres, thème, connexion, CTA), footer 4 colonnes |
@@ -224,11 +226,11 @@ Tailwind applique les variantes **à partir** d'une largeur. On écrit le style 
 ### 5.1 Stratégie
 
 - Classe **`.dark` sur `<html>`** (et variante Tailwind `dark:` par `@custom-variant`).
-- **`ThemeService`** (`core/theme/theme-service.ts`) gère trois modes : `light`, `dark`, `system`. Il stocke la préférence (`localStorage` clé `atelier-angular:theme`), donne un signal `theme` et un `computed` `isDark`, et applique la classe via un `effect` — **uniquement côté navigateur** (`isPlatformBrowser`).
-- **Anti-FOUC** : un petit script inline dans `<head>` de `index.html` lit la préférence avant le premier paint et ajoute `.dark` sur `<html>` :
+- **Cible Phase 5** — `ThemeService` (`core/theme/theme-service.ts`) gérera trois modes : `light`, `dark`, `system`. Il stockera la préférence (`localStorage` clé `atelier-angular:theme`), donnera un signal `theme` et un `computed` `isDark`, et appliquera la classe via un `effect` — **uniquement côté navigateur** (`isPlatformBrowser`). En attendant, le script anti-FOUC lit déjà cette clé et la classe `.dark` peut être posée via DevTools ou `localStorage.setItem('atelier-angular:theme', 'dark')`. Le composant `ThemeToggle` est également prévu en Phase 5.
+- **Anti-FOUC** : un petit script inline dans `<head>` de `index.html` (en place depuis la Phase 1) lit la préférence avant le premier paint et ajoute `.dark` sur `<html>` :
 
 ```html
-<!-- index.html (cible Phase 1/5) -->
+<!-- index.html — script anti-FOUC déjà présent (version simplifiée) -->
 <script>
   (function () {
     try {
@@ -257,7 +259,16 @@ Tailwind applique les variantes **à partir** d'une largeur. On écrit le style 
 
 Chaque composant vit dans `shared/ui/<nom>/`, possède une API typée, des états complets et des notes d'accessibilité. Voici les spécifications de référence (elles guident l'implémentation en Phases 1 à 5).
 
+> **État après la Phase 2** :
+> - ✅ **Livrés en Phase 1** : `Button`, `Spinner`.
+> - ✅ **Livrés en Phase 2** : `Card`, `Alert`, `Badge`, `Avatar` (+ `InitialsPipe`), `Skeleton`, `EmptyState`, `InputField`, `PasswordInput`, `ProgressBar`, `StatCard`.
+> - ⏳ **À venir** : `PasswordStrength` et `OtpInput` (Phase 3), `ToastContainer`/`ToastService`, `Modal` et `ThemeToggle` (Phase 5).
+>
+> Les composants livrés sont visibles côte à côte dans la galerie [`/design-system`](./phase-2/07-galerie-design-system.md). Les guides pas à pas de la Phase 2 détaillent chaque API : [composants de base](./phase-2/01-composants-base.md), [identité et états](./phase-2/02-identite-et-etats.md), [formulaires, progression et statistiques](./phase-2/03-formulaires-progression-statistiques.md).
+
 ### 6.1 `Button`
+
+> ✅ **Livré en Phase 1** — utilisé par la landing page et la galerie `/design-system`. Spécification ci-dessous alignée sur l'implémentation.
 
 | Élément | Spécification |
 | --- | --- |
@@ -275,13 +286,16 @@ Chaque composant vit dans `shared/ui/<nom>/`, possède une API typée, des état
 
 ### 6.2 `InputField`
 
+> ✅ **Livré en Phase 2** — guide détaillé : [Étape 3 — `InputField`](./phase-2/03-formulaires-progression-statistiques.md#1-inputfield--le-champ-de-formulaire-présentationnel).
+> ⚠️ **D-017** : encore *présentationnel* en Phase 2 (`value = model<string>()`, aucune validation propre) ; migration vers Signal Forms (`FormValueControl<string>` / `[formField]`) prévue en Phase 3.
+
 | Élément | Spécification |
 | --- | --- |
-| **Inputs** | `label` (requis), `id` (requis pour lier label/input), `type`, `placeholder`, `autocomplete`, `hint`, `error`, `required`, `disabled` |
-| **Projection** | slot icône à gauche / action à droite (bouton œil pour le mot de passe) |
+| **Inputs** | `value: model<string>` (liaison `[(value)]`), `id` (requis), `label` (requis), `type` (défaut `text`), `placeholder`, `autocomplete`, `hint`, `error` (défaut `''`), `required`, `disabled`, `readOnly` |
+| **Projection** | `[fieldPrefix]` (icône à gauche), `[fieldAction]` (action à droite, ex. bouton œil de `PasswordInput`) |
 | **États** | default, focus (ring brand), filled, disabled, error (bordure rouge + message), readonly |
-| **A11y** | `<label for>` toujours visible (pas seulement placeholder) ; `aria-invalid` ; `aria-describedby` pointant vers le hint ET l'erreur ; message d'erreur avec `id` ; `autocomplete` correct (`email`, `given-name`, `family-name`, `current-password`, `new-password`, `one-time-code`) |
-| **Erreur** | Affichée sous le champ, avec icône + texte, jamais uniquement par la couleur ; annoncée via `role="alert"` ou une live region quand elle apparaît après soumission |
+| **A11y** | `<label for>` toujours visible (pas seulement placeholder) ; `aria-invalid` ; `aria-describedby` pointant vers le hint ET l'erreur ; message d'erreur avec `id` et `role="alert"` ; `autocomplete` correct (`email`, `given-name`, `family-name`, `current-password`, `new-password`, `one-time-code`) |
+| **Erreur** | Affichée sous le champ, avec icône + texte, jamais uniquement par la couleur ; annoncée via `role="alert"` |
 
 ```html
 <app-input-field
@@ -292,23 +306,30 @@ Chaque composant vit dans `shared/ui/<nom>/`, possède une API typée, des état
   placeholder="vous@exemple.fr"
   [error]="emailError()"
   [required]="true"
+  [(value)]="email"
 />
 ```
 
 ### 6.3 `PasswordInput`
 
-- Réutilise `InputField` avec `type="password"` et un bouton œil (afficher/masquer).
-- Le bouton est un vrai `<button type="button">` avec `aria-label="Afficher le mot de passe"` / `"Masquer le mot de passe"` et `aria-pressed`.
-- Ne jamais afficher/masquer via un simple changement de `type` sans vérifier l'accessibilité et le focus (le bouton garde le focus, pas l'input).
-- `autocomplete="current-password"` (connexion) ou `"new-password"` (inscription/reset).
+> ✅ **Livré en Phase 2** — guide détaillé : [Étape 3 — `PasswordInput`](./phase-2/03-formulaires-progression-statistiques.md#2-passwordinput--le-champ-mot-de-passe-avec-bouton-œil). Même statut présentationnel que `InputField` (D-017).
+
+- Enveloppe `InputField` avec `type="password"` (ou `text` quand le mot de passe est visible) et un bouton œil (afficher/masquer).
+- Le bouton est un vrai `<button type="button">` avec `aria-label="Afficher le mot de passe"` / `"Masquer le mot de passe"` et `aria-pressed` ; le focus reste sur le bouton après bascule.
+- `autocomplete="current-password"` par défaut (connexion) ; le parent peut passer `"new-password"` (inscription/reset).
+- Ne jamais afficher/masquer via un simple changement de `type` sans vérifier l'accessibilité et le focus.
 
 ### 6.4 `PasswordStrength`
+
+> ⏳ **À créer en Phase 3** (aucun fichier dans `shared/ui/` à ce jour).
 
 - Reçoit `password` (input signal), calcule un score 0–4 (longueur, majuscule, minuscule, chiffre, caractère spécial) et affiche une barre segmentée + liste de critères cochés.
 - Critères du projet : **≥ 8 caractères**, une majuscule, une minuscule, un chiffre. (Le caractère spécial améliore le score mais n'est pas obligatoire.)
 - A11y : `role="status"` ou `aria-live="polite"` pour le libellé textuel (« Bon », « Excellent ») — la couleur seule ne suffit pas.
 
 ### 6.5 `OtpInput`
+
+> ⏳ **À créer en Phase 3** (aucun fichier dans `shared/ui/` à ce jour).
 
 | Élément | Spécification |
 | --- | --- |
@@ -320,11 +341,15 @@ Chaque composant vit dans `shared/ui/<nom>/`, possède une API typée, des état
 
 ### 6.6 `Card`
 
+> ✅ **Livré en Phase 2** — [Étape 1 — `Card`](./phase-2/01-composants-base.md#2-card--le-conteneur-avec-projection).
+
 - Conteneur : `rounded-card border border-border-subtle bg-surface-raised shadow-card`.
 - Projection : contenu libre + slot `[cardTitle]`, éventuellement `[cardActions]`.
 - A11y : ne pas mettre de `<section>` sans titre ; le titre projeté doit être un vrai heading (`h2`, `h3`).
 
 ### 6.7 `Alert`
+
+> ✅ **Livré en Phase 2** — [Étape 1 — `Alert`](./phase-2/01-composants-base.md#3-alert--le-message-contextuel).
 
 | Variante | Usage | Classes indicatives |
 | --- | --- | --- |
@@ -333,22 +358,25 @@ Chaque composant vit dans `shared/ui/<nom>/`, possède une API typée, des état
 | `warning` | Attention | `border-amber-200 bg-amber-50 text-amber-900` |
 | `error` | Erreur | `border-red-200 bg-red-50 text-red-900` |
 
-- `role="alert"` pour les erreurs urgentes, `role="status"` pour les autres ; icône décorative `aria-hidden="true"` ; bouton de fermeture optionnel (`output()` `dismissed`) avec `aria-label="Fermer l'alerte"`.
+- Inputs réels : `variant` (`'info' | 'success' | 'warning' | 'error'`, défaut `info`), `title` (optionnel), `dismissible` (booléen). Sortie `dismissed` ; le parent garde le contrôle de l'affichage (l'alerte ne se ferme pas seule).
+- `role="alert"` pour les erreurs, `role="status"` pour les autres ; icône décorative `aria-hidden="true"` ; bouton de fermeture avec `aria-label="Fermer l'alerte"`.
 - En sombre : variantes adaptées (`dark:bg-sky-950/40 dark:text-sky-100`…).
 
 ### 6.8 Autres composants
 
-| Composant | Rôle | Points clés |
-| --- | --- | --- |
-| `Badge` | Étiquette d'état (`Neutral`, `Success`, `Warning`, `Danger`, `Brand`) | Texte + éventuel point coloré ; ne pas coder l'information par la couleur seule |
-| `Avatar` | Initiales (via `InitialsPipe`) ou image | `size` sm/md/lg, `alt`/aria-label, fond de repli si pas d'image, `aria-hidden` si décoratif à côté du nom |
-| `Spinner` | Indicateur de chargement | `role="status"` + texte masqué (« Chargement… »), taille via classes |
-| `Skeleton` | Placeholder de contenu | `animate-pulse` + `aria-hidden`, `motion-reduce:animate-none` |
-| `EmptyState` | État vide | Icône/illustration légère, titre, phrase, action optionnelle ; ne jamais laisser un écran vide sans explication |
-| `StatCard` | Carte statistique du dashboard | Label, valeur, variation, icône ; `aria-label` complet si l'icône porte du sens |
-| `ToastContainer` + `ToastService` | Notifications éphémères | Live region `aria-live="polite"` / `role="status"`, disparition auto 4–5 s, pause au survol/focus, bouton fermer, max 3 visibles |
-| `Modal` (Phase 5+) | Boîte de dialogue | `<dialog>` natif ou CDK/Angular Aria ; focus piégé, Échap, `aria-modal`, retour du focus à l'ouvrant |
-| `ThemeToggle` | Bascule clair/sombre/système | `aria-label`, état visible (icône + texte), pas seulement une icône |
+| Composant | Statut | Rôle | Points clés |
+| --- | --- | --- | --- |
+| `Badge` | ✅ Phase 2 | Étiquette d'état (`neutral`, `success`, `warning`, `danger`, `brand`) | Inputs `variant`, `dot` ; texte + éventuel point coloré ; ne pas coder l'information par la couleur seule — [guide](./phase-2/01-composants-base.md#4-badge--létiquette-détat) |
+| `Avatar` | ✅ Phase 2 | Initiales (via `InitialsPipe`) ou image | Inputs `name`, `imageSrc`, `size` (`sm`/`md`/`lg`), `decorative` ; fond de repli si pas d'image, `aria-hidden` si décoratif à côté du nom — [guide](./phase-2/02-identite-et-etats.md#2-avatar--initiales-ou-image-avec-libellé-accessible) |
+| `InitialsPipe` | ✅ Phase 2 | Pipe pur `initials` : « Camille Martin » → « CM » | Nettoie les espaces, garde deux premières initiales — [guide](./phase-2/02-identite-et-etats.md#1-initialspipe---camille-martin----cm-) |
+| `Spinner` | ✅ Phase 1 | Indicateur de chargement | `role="status"` + texte masqué (« Chargement… »), taille via classes |
+| `Skeleton` | ✅ Phase 2 | Placeholder de contenu | `animate-pulse` + `aria-hidden`, `motion-reduce:animate-none` ; la taille vient des classes de l'hôte — [guide](./phase-2/02-identite-et-etats.md#3-skeleton--le-bloc-de-chargement-décoratif) |
+| `EmptyState` | ✅ Phase 2 | État vide | Inputs `title`, `description`, `iconPath` ; action projetée ; ne jamais laisser un écran vide sans explication — [guide](./phase-2/02-identite-et-etats.md#4-emptystate--létat-vide-qui-explique-et-propose) |
+| `ProgressBar` | ✅ Phase 2 | Barre de progression bornée | Inputs `value`, `max`, `label`, `showValue` ; `role="progressbar"` + `aria-valuemin/max/now/valuetext` — [guide](./phase-2/03-formulaires-progression-statistiques.md#3-progressbar--la-barre-de-progression-bornée) |
+| `StatCard` | ✅ Phase 2 | Carte statistique du dashboard | Inputs `label`, `value`, `detail`, `iconPath` ; `<dl>/<dt>/<dd>`, icône décorative — [guide](./phase-2/03-formulaires-progression-statistiques.md#4-statcard--la-carte-de-statistique) |
+| `ToastContainer` + `ToastService` | ⏳ Phase 5 | Notifications éphémères | Live region `aria-live="polite"` / `role="status"`, disparition auto 4–5 s, pause au survol/focus, bouton fermer, max 3 visibles |
+| `Modal` | ⏳ Phase 5 | Boîte de dialogue | `<dialog>` natif ou CDK/Angular Aria ; focus piégé, Échap, `aria-modal`, retour du focus à l'ouvrant |
+| `ThemeToggle` | ⏳ Phase 5 | Bascule clair/sombre/système | `aria-label`, état visible (icône + texte), pas seulement une icône ; s'appuiera sur `ThemeService` (`core/theme`) |
 
 ---
 
@@ -468,13 +496,14 @@ SEO : `<h1>` unique, `title`, `meta description`, Open Graph, HTML sémantique, 
 - [ ] Performance : pas de grande image non optimisée, pas de saut de layout visible.
 - [ ] Testé avec `npm run build` (pas seulement `npm start`).
 
-## 🧪 À faire (Phase 1 → 2)
+## 🧪 À faire (Phase 2 → 3)
 
-1. Recopiez (plus tard en Phase 1) le bloc `@theme` dans `src/styles.css` et vérifiez que `bg-brand-600`, `text-text-strong`, `bg-surface-raised`, `rounded-card` fonctionnent.
-2. Testez `@custom-variant dark` en ajoutant `.dark` sur `<html>` via DevTools, puis en posant des classes `dark:`.
-3. Dessinez sur papier (ou Figma/Excalidraw) la maquette fil de fer de `Login` en mobile et desktop, avec les 4 états du bouton.
-4. Listez les tokens sémantiques que vous utiliseriez pour `Alert` et `Badge` en clair et en sombre.
-5. Ouvrez les DevTools → mode responsive → 375 px, et repérez 3 problèmes potentiels de la page par défaut Angular à corriger.
+1. Ouvrez `src/styles.css` et repérez le bloc `@theme` : vérifiez que `bg-brand-600`, `text-text-strong`, `bg-surface-raised` et `rounded-card` sont bien définis par des tokens.
+2. Testez `@custom-variant dark` en ajoutant `.dark` sur `<html>` via DevTools (ou via l'écran d'accueil), puis en posant des classes `dark:`.
+3. Ouvrez `/design-system` et parcourez les 7 sections : retrouvez chaque composant du catalogue ci-dessus et ses états (défaut, focus, erreur, désactivé, chargement).
+4. Listez les tokens sémantiques utilisés par `Alert` et `Badge` en clair et en sombre.
+5. Dessinez sur papier (ou Figma/Excalidraw) la maquette fil de fer de `Login` en mobile et desktop, avec les 4 états du bouton : c'est l'écran de la Phase 3.
+6. Ouvrez les DevTools → mode responsive → 375 px et vérifiez qu'aucun écran de la galerie ne déborde horizontalement.
 
 ## 📚 Sources
 

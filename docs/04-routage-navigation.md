@@ -183,9 +183,55 @@ export class ResetPassword {
 
 ---
 
-## 3. Le plan de routes d'Atelier Angular (cible)
+## 3. Le plan de routes d'Atelier Angular
 
-### 3.1 Tableau des URL
+### 3.1 État réel en Phase 2 (ce qui tourne aujourd'hui)
+
+La table de routage actuelle est plus simple que la cible : les écrans métier d'authentification et de dashboard n'existent pas encore. Les layouts sont visibles grâce à des **routes d'aperçu temporaires** (D-013) et les routes `/auth/login` et `/auth/register` affichent encore `ComingSoon` (D-011).
+
+| URL | Layout | Page | Titre de l'onglet | Statut |
+| --- | --- | --- | --- | --- |
+| `/` | `PublicLayout` | `Home` | Atelier Angular — Apprendre Angular 22 en construisant | Définitif — `Prerender` |
+| `/auth/login` | `PublicLayout` | `ComingSoon` | Connexion — Atelier Angular | Temporaire (D-011) — `Prerender` |
+| `/auth/register` | `PublicLayout` | `ComingSoon` | Créer un compte — Atelier Angular | Temporaire (D-011) — `Prerender` |
+| `/design-system` | `PublicLayout` | `DesignSystem` | Design system — Atelier Angular | Définitif — `Prerender` |
+| `/design-system/preview/auth` | `AuthLayout` | `ComingSoon` | Aperçu AuthLayout — Atelier Angular | Temporaire (D-013) — `Prerender` |
+| `/design-system/preview/dashboard` | `DashboardLayout` | redirection → `overview` | (redirection) | Temporaire (D-013) — `Prerender` |
+| `/design-system/preview/dashboard/overview` | `DashboardLayout` | `ComingSoon` | Vue d’ensemble — Aperçu — Atelier Angular | Temporaire (D-013) — `Prerender` |
+| `/design-system/preview/dashboard/profile` | `DashboardLayout` | `ComingSoon` | Profil — Aperçu — Atelier Angular | Temporaire (D-013) — `Prerender` |
+| `/design-system/preview/dashboard/settings` | `DashboardLayout` | `ComingSoon` | Paramètres — Aperçu — Atelier Angular | Temporaire (D-013) — `Prerender` |
+| `/**` (toute autre URL) | — (page autonome) | `NotFound` | Page introuvable — Atelier Angular | Définitif — `RenderMode.Server` + `status: 404` |
+
+Points à retenir de l'état réel :
+
+- `features/auth/auth.routes.ts` et `features/dashboard/dashboard.routes.ts` existent déjà mais exportent des tableaux **vides** (`AUTH_ROUTES`, `DASHBOARD_ROUTES`) : ils ne sont pas encore branchés dans `app.routes.ts`.
+- Les aperçus sont au **premier niveau** (hors branche publique) pour s'afficher sans header ni footer de `PublicLayout`.
+- La wildcard `'**'` est en **dernière position** ; en production, un catch-all serveur renvoie un vrai statut HTTP 404 (voir §7 et [guide 06](./phase-2/06-not-found-routes-et-ssr.md)).
+- `app.routes.spec.ts` (4 tests) verrouille la wildcard, les pages publiques + galerie, les aperçus et les tableaux de routes vides.
+
+```ts
+// src/app/app.routes.ts — squelette réel en Phase 2 (commentaires retirés)
+export const routes: Routes = [
+  {
+    path: '',
+    loadComponent: () =>
+      import('./shared/layout/public-layout/public-layout').then((m) => m.PublicLayout),
+    children: [
+      { path: '', title: '…', loadComponent: () => import('./features/home/home').then((m) => m.Home) },
+      { path: 'auth/login', title: 'Connexion — Atelier Angular', loadComponent: () => import('./features/coming-soon/coming-soon').then((m) => m.ComingSoon), data: { pageTitle: 'Connexion', phase: 'Phase 3' } },
+      { path: 'auth/register', title: 'Créer un compte — Atelier Angular', loadComponent: () => import('./features/coming-soon/coming-soon').then((m) => m.ComingSoon), data: { pageTitle: 'Créer un compte', phase: 'Phase 3' } },
+      { path: 'design-system', title: 'Design system — Atelier Angular', loadComponent: () => import('./features/design-system/design-system').then((m) => m.DesignSystem) },
+    ],
+  },
+  { path: 'design-system/preview/auth', /* AuthLayout + ComingSoon */ },
+  { path: 'design-system/preview/dashboard', /* DashboardLayout + redirection + 3 ComingSoon */ },
+  { path: '**', title: 'Page introuvable — Atelier Angular', loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound) },
+];
+```
+
+### 3.2 Tableau des URL — cible (Phases 3 à 6)
+
+Le tableau ci-dessous décrit la **cible** une fois les pages d'authentification (Phase 3), les guards (Phase 4) et le dashboard (Phase 5) en place. Les colonnes « Rendu serveur (cible) » supposent la configuration finale de la Phase 6.
 
 | URL | Composant | Layout | Guard | Lazy | Rendu serveur (cible) |
 | --- | --- | --- | --- | --- | --- |
@@ -204,7 +250,7 @@ export class ResetPassword {
 
 **Pourquoi `guestGuard` sur `/auth` mais pas sur `verify-otp` et `reset-password` ?** Un utilisateur connecté n'a rien à faire sur login/register/forgot : on le renvoie au dashboard. En revanche, un utilisateur connecté qui clique sur un lien de réinitialisation (ou un compte en attente d'OTP) doit pouvoir ouvrir la page ; ces pages valident elles-mêmes leur état (token, challenge OTP) et affichent un message clair sinon.
 
-### 3.2 `app.routes.ts` (cible commentée)
+### 3.3 `app.routes.ts` (cible commentée — Phases 3 à 6)
 
 ```ts
 // src/app/app.routes.ts
@@ -255,7 +301,7 @@ export const routes: Routes = [
 ];
 ```
 
-### 3.3 `features/auth/auth.routes.ts` (cible)
+### 3.4 `features/auth/auth.routes.ts` (cible — Phase 3)
 
 ```ts
 // src/app/features/auth/auth.routes.ts
@@ -291,7 +337,7 @@ export const AUTH_ROUTES: Routes = [
 ];
 ```
 
-### 3.4 `features/dashboard/dashboard.routes.ts` (cible)
+### 3.5 `features/dashboard/dashboard.routes.ts` (cible — Phase 5)
 
 ```ts
 // src/app/features/dashboard/dashboard.routes.ts
@@ -322,6 +368,8 @@ export const DASHBOARD_ROUTES: Routes = [
 ---
 
 ## 4. Les guards : protéger les routes
+
+> 📌 **État en Phase 2** : aucun guard n'existe encore (`core/auth/` n'est pas créé). Les exemples de cette section décrivent la **cible Phase 4**, quand `AuthService` et les sessions mock seront disponibles. Les routes `/dashboard/**` ne sont donc pas protégées pour l'instant.
 
 Un **guard** est une fonction exécutée par le routeur avant d'activer une route. Elle retourne :
 
@@ -472,7 +520,39 @@ Les règles détaillées (expiration, tentatives, renvoi) sont dans [07 — Form
 
 ## 7. Routage et SSR : les modes de rendu serveur
 
-Le fichier `src/app/app.routes.server.ts` indique, **par route**, comment Angular doit rendre la page côté serveur. Configuration cible :
+Le fichier `src/app/app.routes.server.ts` indique, **par route**, comment Angular doit rendre la page côté serveur.
+
+### 7.1 État réel en Phase 2
+
+```ts
+// src/app/app.routes.server.ts — état réel en Phase 2 (commentaires retirés)
+import { RenderMode, ServerRoute } from '@angular/ssr';
+
+export const serverRoutes: ServerRoute[] = [
+  { path: '', renderMode: RenderMode.Prerender },
+  { path: 'auth/login', renderMode: RenderMode.Prerender },
+  { path: 'auth/register', renderMode: RenderMode.Prerender },
+  { path: 'design-system', renderMode: RenderMode.Prerender },
+  { path: 'design-system/preview/auth', renderMode: RenderMode.Prerender },
+  { path: 'design-system/preview/dashboard', renderMode: RenderMode.Prerender },
+  { path: 'design-system/preview/dashboard/overview', renderMode: RenderMode.Prerender },
+  { path: 'design-system/preview/dashboard/profile', renderMode: RenderMode.Prerender },
+  { path: 'design-system/preview/dashboard/settings', renderMode: RenderMode.Prerender },
+  { path: '**', renderMode: RenderMode.Server, status: 404 },
+];
+```
+
+- **9 entrées `Prerender` explicites** : toutes les pages statiques connues en Phase 2 (accueil, pages provisoires, galerie, aperçus). L'entrée `design-system/preview/dashboard` traite la redirection vers `overview` ; elle ne produit pas de fichier HTML, d'où le message de build **`Prerendered 8 static routes.`**.
+- **Catch-all `'**'` en `RenderMode.Server` avec `status: 404`** : Angular exécute le routeur côté serveur à la demande, rend `NotFound` et renvoie un vrai statut HTTP 404 pour `/inconnu` ou `/foo/bar`.
+- **Pourquoi pas `'**'` en `Prerender` ?** Angular ignore les routes contenant `*` lors du pré-rendu : aucune page 404 n'est générée et Express répond `Cannot GET /inconnu`. Une route qui redirige doit par ailleurs avoir sa propre entrée `Prerender`, sinon le catch-all `Server` 404 l'attrape et le build échoue (`The '404' status code is not a valid redirect response code…`).
+- **`allowedHosts`** : `angular.json` contient `"allowedHosts": ["localhost", "127.0.0.1"]` ; une liste vide bloquait le serveur SSR local avec `URL with hostname "localhost" is not allowed.` (D-016).
+- **Tests** : `app.routes.server.spec.ts` (3 tests) vérifie le catch-all `Server` 404 en dernier, la liste exacte des 9 chemins `Prerender` et l'absence de `status` sur les routes pré-rendues.
+
+> 💡 Détails, erreurs et vérifications curl : [guide 06 — 404, routes, aperçus et SSR](./phase-2/06-not-found-routes-et-ssr.md) et [09 — Serveur, SSR & configuration](./09-serveur-ssr-configuration.md).
+
+### 7.2 Configuration cible (Phases 3 et 6)
+
+Une fois les vraies pages d'authentification et le dashboard branchés, la cible est de rendre les écrans qui dépendent du navigateur (`localStorage`, session) en `Client`, tout en gardant les pages publiques pré-rendues :
 
 ```ts
 // src/app/app.routes.server.ts (cible Phase 6)
@@ -494,11 +574,13 @@ export const serverRoutes: ServerRoute[] = [
 
 | Mode | Signification | Routes adaptées |
 | --- | --- | --- |
-| `RenderMode.Prerender` | HTML généré **au moment du build** (SSG). | Pages publiques stables, 404. |
-| `RenderMode.Server` | HTML généré **à chaque requête** par le serveur. | Contenu personnalisé/SEO dynamique. |
+| `RenderMode.Prerender` | HTML généré **au moment du build** (SSG). | Pages publiques stables. |
+| `RenderMode.Server` | HTML généré **à chaque requête** par le serveur, avec possibilité de fixer un statut HTTP. | Contenu personnalisé/SEO dynamique, 404 réelle. |
 | `RenderMode.Client` | Seule une coquille est servie ; le navigateur rend la page. | Dashboard, auth, pages dépendant de `localStorage`. |
 
 > ⚠️ **Pourquoi `/dashboard` en `Client` ?** Le serveur ne connaît ni le `localStorage` ni la session de l'utilisateur. S'il pré-rendait le dashboard, il produirait un HTML « déconnecté » puis le navigateur le remplacerait — au mieux un flash, au pire une erreur d'hydratation. Le rendu client est le choix sûr pour tout ce qui dépend de l'état local.
+>
+> ⚠️ **Cible à revalider au build** : la Phase 2 a montré qu'une wildcard `**` en `Prerender` ne rend pas `NotFound` pour une URL inconnue (D-015). En Phase 6, si l'on veut conserver un vrai statut HTTP 404 en production, il faudra garder un catch-all `Server` avec `status: 404` plutôt que `Prerender` — la décision D-010 (« 404 en Prerender ») devra être réconciliée avec ce comportement observé.
 >
 > Le fonctionnement complet (Express, `server.ts`, hydratation) est dans [09 — Serveur, SSR & configuration](./09-serveur-ssr-configuration.md).
 
@@ -540,6 +622,20 @@ Autres tests utiles (Phase 4/6) :
 - tester qu'une URL inconnue affiche `NotFound` ;
 - tester que `guestGuard` redirige un utilisateur connecté.
 
+**Tests de configuration déjà en place (Phase 2)** : `app.routes.spec.ts` vérifie notamment que la wildcard reste la dernière, avec son titre :
+
+```ts
+import { routes } from './app.routes';
+
+it('should keep the wildcard 404 route last with its title', () => {
+  const last = routes.at(-1);
+  expect(last?.path).toBe('**');
+  expect(last?.title).toBe('Page introuvable — Atelier Angular');
+});
+```
+
+`app.routes.server.spec.ts` vérifie de son côté la configuration serveur : catch-all `RenderMode.Server` avec `status: 404`, liste exacte des 9 chemins `Prerender`, et absence de `status` sur les routes pré-rendues. Comme `ServerRoute` est une union discriminée, le test affine l'accès au statut : `last && 'status' in last ? last.status : undefined`.
+
 ---
 
 ## 9. Erreurs fréquentes & pièges
@@ -571,12 +667,13 @@ Autres tests utiles (Phase 4/6) :
 - [ ] Le mode de rendu serveur est cohérent dans `app.routes.server.ts`.
 - [ ] Le titre de l'onglet et le retour navigateur (back/forward) fonctionnent.
 
-## 🧪 À faire (Phase 1 → 2)
+## 🧪 À faire (Phase 2 → 3)
 
 1. Sans coder, écrivez sur papier le trajet de `/` vers `/auth/login`, puis vers `/dashboard/settings` : quels layouts, quels outlets, quels guards ?
-2. Ouvrez `app.routes.ts` (vide) et visualisez-y le tableau cible ci-dessus.
+2. Ouvrez `app.routes.ts` et repérez la branche publique, les aperçus temporaires et la wildcard ; comparez avec le tableau cible du §3.2.
 3. Répondez : *pourquoi `loadComponent` réduit-il le temps de chargement initial ?*
-4. Générez en `--dry-run` : `npx ng g component features/not-found` et `npx ng g guard core/auth/guards/auth`. Notez les noms de fichiers obtenus.
+4. Ouvrez `app.routes.server.ts` et expliquez pourquoi la wildcard est en `RenderMode.Server` avec `status: 404` en Phase 2, et pourquoi une route qui redirige doit avoir sa propre entrée `Prerender`.
+5. Générez en `--dry-run` : `npx ng g component features/not-found` et `npx ng g guard core/auth/guards/auth`. Notez les noms de fichiers obtenus.
 
 ## 📚 Sources
 

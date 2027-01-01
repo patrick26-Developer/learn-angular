@@ -19,9 +19,10 @@ Le projet est **documentation-first** : aucune fonctionnalité n'est codée avan
 | --- | --- |
 | Dépôt GitHub public | [patrick26-Developer/learn-angular](https://github.com/patrick26-Developer/learn-angular) |
 | Licence | [MIT](./LICENSE) |
-| Documentation (`docs/`) | ✅ Prête — 15 guides + journal de bord |
+| Documentation (`docs/`) | ✅ Prête — 15 guides + journal de bord + guides pas à pas de la [Phase 2](./docs/phase-2/README.md) |
 | Scaffold Angular 22.3 + Tailwind 4 + SSR | ✅ Généré par Angular CLI |
-| Application | 🚧 Phase 1 ✅ — landing publique prérendue, design tokens, `Button`/`Spinner`, layout public, routage lazy — Phases 2 à 7 à venir, voir la [feuille de route](./docs/11-parcours-apprentissage.md) |
+| Application | 🚧 Phase 2 ✅ — Phase 1 (landing publique prérendue, design tokens, `Button`/`Spinner`, `PublicLayout`) + UI kit complet, layouts `AuthLayout`/`DashboardLayout`, galerie `/design-system`, page 404 avec vrai statut SSR — Phases 3 à 7 à venir, voir la [feuille de route](./docs/11-parcours-apprentissage.md) |
+| Qualité | ✅ 23 fichiers de tests / 83 tests Vitest verts, build de production avec 8 routes pré-rendues |
 
 ---
 
@@ -93,7 +94,9 @@ Tout le cahier des charges est dans **[docs/10-projet-fil-rouge.md](./docs/10-pr
 | 13 | [GitHub, licence MIT, open source](./docs/13-github-licence-open-source.md) | Git, commits, branches, PR, CI, publication, licence |
 | 14 | [Conventions, qualité, a11y, tests](./docs/14-conventions-qualite-accessibilite-tests.md) | Nommage, style Angular, accessibilité, Vitest, checklist |
 | 15 | [Glossaire & ressources](./docs/15-glossaire-ressources.md) | Tous les termes FR/EN, sources officielles, veille |
+| — | [Guide de la Phase 2](./docs/phase-2/README.md) | UI kit, layouts, 404, galerie `/design-system`, SSR : 7 guides pas à pas |
 | — | [Journal de bord](./docs/JOURNAL.md) | Décisions, avancement, journal quotidien |
+| — | [Journaux détaillés](./docs/journal/) | Récits de session des Phases 1 et 2 (erreurs, vocabulaire, prochaine action) |
 
 ---
 
