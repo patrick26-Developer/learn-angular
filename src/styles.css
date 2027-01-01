@@ -1,3 +1,174 @@
-/* You can add global styles to this file, and also import other style files */
-
+/* FR : Importe Tailwind CSS v4 (préflight, utilitaires et variantes). | EN: Imports Tailwind CSS v4 (preflight, utilities and variants). */
 @import 'tailwindcss';
+
+/* FR : Active la variante dark: pilotée par la classe .dark sur <html>. | EN: Enables the dark: variant driven by the .dark class on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* FR : Tokens sémantiques du thème clair. | EN: Semantic tokens for the light theme. */
+:root {
+  /* FR : Indique au navigateur que les contrôles natifs sont en thème clair. | EN: Tells the browser that native controls use the light theme. */
+  color-scheme: light;
+  /* FR : Fond principal de la page. | EN: Main page background. */
+  --surface: oklch(1 0 0);
+  /* FR : Fond des cartes et panneaux surélevés. | EN: Background of cards and raised panels. */
+  --surface-raised: oklch(0.985 0.003 286);
+  /* FR : Fond secondaire pour les survols et zones discrètes. | EN: Secondary background for hovers and subtle areas. */
+  --surface-muted: oklch(0.965 0.006 286);
+  /* FR : Couleur des titres, contraste 17,78:1 sur le fond. | EN: Heading color, 17.78:1 contrast on surface. */
+  --text-strong: oklch(0.21 0.03 282);
+  /* FR : Couleur du texte courant, contraste 10,90:1 sur le fond. | EN: Body text color, 10.90:1 contrast on surface. */
+  --text-body: oklch(0.36 0.02 282);
+  /* FR : Texte secondaire, contraste 5,53:1 sur le fond (AA). | EN: Secondary text, 5.53:1 contrast on surface (AA). */
+  --text-muted: oklch(0.52 0.02 282);
+  /* FR : Bordures décoratives discrètes pour cartes et séparateurs. | EN: Subtle decorative borders for cards and dividers. */
+  --border-subtle: oklch(0.9 0.008 286);
+  /* FR : Bordures de contrôles, contraste 3,38:1 (WCAG 1.4.11). | EN: Control borders, 3.38:1 contrast (WCAG 1.4.11). */
+  --border-strong: oklch(0.64 0.02 286);
+  /* FR : Action principale, contraste 5,54:1 avec du texte blanc. | EN: Primary action, 5.54:1 contrast with white text. */
+  --primary: oklch(0.55 0.25 300);
+  /* FR : État survol de l'action principale. | EN: Hover state of the primary action. */
+  --primary-hover: oklch(0.47 0.22 295);
+  /* FR : État pressé de l'action principale. | EN: Pressed state of the primary action. */
+  --primary-active: oklch(0.39 0.18 292);
+  /* FR : Action dangereuse, contraste 5,38:1 avec du texte blanc. | EN: Danger action, 5.38:1 contrast with white text. */
+  --danger: oklch(0.55 0.2 25);
+  /* FR : État survol de l'action dangereuse. | EN: Hover state of the danger action. */
+  --danger-hover: oklch(0.5 0.2 25);
+  /* FR : État pressé de l'action dangereuse. | EN: Pressed state of the danger action. */
+  --danger-active: oklch(0.45 0.19 25);
+}
+
+/* FR : Surcharge les tokens sémantiques quand .dark est présent sur <html>. | EN: Overrides semantic tokens when .dark is present on <html>. */
+.dark {
+  /* FR : Indique au navigateur que les contrôles natifs sont en thème sombre. | EN: Tells the browser that native controls use the dark theme. */
+  color-scheme: dark;
+  /* FR : Fond principal sombre. | EN: Dark main background. */
+  --surface: oklch(0.16 0.02 282);
+  /* FR : Fond sombre des cartes et panneaux. | EN: Dark background for cards and panels. */
+  --surface-raised: oklch(0.2 0.022 282);
+  /* FR : Fond sombre secondaire pour les survols. | EN: Dark secondary background for hovers. */
+  --surface-muted: oklch(0.24 0.022 282);
+  /* FR : Titres clairs, contraste 17,81:1 sur le fond sombre. | EN: Light headings, 17.81:1 contrast on dark surface. */
+  --text-strong: oklch(0.97 0.005 286);
+  /* FR : Texte courant clair, contraste 13,52:1 sur le fond sombre. | EN: Light body text, 13.52:1 contrast on dark surface. */
+  --text-body: oklch(0.88 0.01 286);
+  /* FR : Texte secondaire clair, contraste 7,26:1 sur le fond sombre. | EN: Light secondary text, 7.26:1 contrast on dark surface. */
+  --text-muted: oklch(0.7 0.015 286);
+  /* FR : Bordures décoratives sombres. | EN: Dark decorative borders. */
+  --border-subtle: oklch(0.32 0.02 282);
+  /* FR : Bordures de contrôles sombres, contraste 3,23:1 sur le fond. | EN: Dark control borders, 3.23:1 contrast on surface. */
+  --border-strong: oklch(0.5 0.02 282);
+}
+
+/* FR : Expose les tokens sémantiques comme utilitaires Tailwind (bg-surface, text-text-strong...). | EN: Exposes semantic tokens as Tailwind utilities (bg-surface, text-text-strong...). */
+@theme inline {
+  /* FR : Utilitaire bg-surface et variantes. | EN: bg-surface utility and variants. */
+  --color-surface: var(--surface);
+  /* FR : Utilitaire bg-surface-raised et variantes. | EN: bg-surface-raised utility and variants. */
+  --color-surface-raised: var(--surface-raised);
+  /* FR : Utilitaire bg-surface-muted et variantes. | EN: bg-surface-muted utility and variants. */
+  --color-surface-muted: var(--surface-muted);
+  /* FR : Utilitaires text-text-strong et variantes. | EN: text-text-strong utilities and variants. */
+  --color-text-strong: var(--text-strong);
+  /* FR : Utilitaires text-text-body et variantes. | EN: text-text-body utilities and variants. */
+  --color-text-body: var(--text-body);
+  /* FR : Utilitaires text-text-muted et variantes. | EN: text-text-muted utilities and variants. */
+  --color-text-muted: var(--text-muted);
+  /* FR : Utilitaires border-border-subtle et variantes. | EN: border-border-subtle utilities and variants. */
+  --color-border-subtle: var(--border-subtle);
+  /* FR : Utilitaires border-border-strong et variantes. | EN: border-border-strong utilities and variants. */
+  --color-border-strong: var(--border-strong);
+  /* FR : Utilitaires bg-primary, text-primary, ring-primary... | EN: bg-primary, text-primary, ring-primary utilities... */
+  --color-primary: var(--primary);
+  /* FR : Utilitaires bg-primary-hover et variantes. | EN: bg-primary-hover utilities and variants. */
+  --color-primary-hover: var(--primary-hover);
+  /* FR : Utilitaires bg-primary-active et variantes. | EN: bg-primary-active utilities and variants. */
+  --color-primary-active: var(--primary-active);
+  /* FR : Utilitaires bg-danger, text-danger, border-danger... | EN: bg-danger, text-danger, border-danger utilities... */
+  --color-danger: var(--danger);
+  /* FR : Utilitaires bg-danger-hover et variantes. | EN: bg-danger-hover utilities and variants. */
+  --color-danger-hover: var(--danger-hover);
+  /* FR : Utilitaires bg-danger-active et variantes. | EN: bg-danger-active utilities and variants. */
+  --color-danger-active: var(--danger-active);
+}
+
+/* FR : Tokens primitifs de marque, typographie, rayons et ombre. | EN: Primitive brand, typography, radius and shadow tokens. */
+@theme {
+  /* FR : Police unique du projet : Inter si disponible, sinon polices système. | EN: Single project font: Inter if available, otherwise system fonts. */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* FR : Palette de marque rose → violet, inspirée de l'identité Angular. | EN: Pink → purple brand palette, inspired by Angular's identity. */
+  --color-brand-50: oklch(0.975 0.016 330);
+  /* FR : Nuance 100 pour fonds très clairs et sélections. | EN: Shade 100 for very light backgrounds and selections. */
+  --color-brand-100: oklch(0.945 0.035 330);
+  /* FR : Nuance 200 pour bordures et accents clairs. | EN: Shade 200 for light borders and accents. */
+  --color-brand-200: oklch(0.895 0.07 330);
+  /* FR : Nuance 300 pour textes de marque sur fond sombre. | EN: Shade 300 for brand text on dark backgrounds. */
+  --color-brand-300: oklch(0.82 0.12 328);
+  /* FR : Nuance 400 pour accents décoratifs. | EN: Shade 400 for decorative accents. */
+  --color-brand-400: oklch(0.72 0.19 322);
+  /* FR : Nuance 500 pour anneaux de focus et accents. | EN: Shade 500 for focus rings and accents. */
+  --color-brand-500: oklch(0.63 0.24 310);
+  /* FR : Nuance 600 pour boutons et liens principaux. | EN: Shade 600 for primary buttons and links. */
+  --color-brand-600: oklch(0.55 0.25 300);
+  /* FR : Nuance 700 pour textes de marque sur fond clair. | EN: Shade 700 for brand text on light backgrounds. */
+  --color-brand-700: oklch(0.47 0.22 295);
+  /* FR : Nuance 800 pour dégradés profonds et survols. | EN: Shade 800 for deep gradients and hovers. */
+  --color-brand-800: oklch(0.39 0.18 292);
+  /* FR : Nuance 900 pour fonds sombres de marque. | EN: Shade 900 for dark brand backgrounds. */
+  --color-brand-900: oklch(0.32 0.14 290);
+  /* FR : Nuance 950 pour les fonds sombres les plus profonds. | EN: Shade 950 for the deepest dark backgrounds. */
+  --color-brand-950: oklch(0.21 0.09 290);
+
+  /* FR : Rayon des cartes et panneaux (1 rem). | EN: Radius for cards and panels (1 rem). */
+  --radius-card: 1rem;
+  /* FR : Rayon des boutons et champs de formulaire (0,75 rem). | EN: Radius for buttons and form fields (0.75 rem). */
+  --radius-control: 0.75rem;
+  /* FR : Ombre unique et discrète des cartes. | EN: Single subtle shadow for cards. */
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px -12px rgb(15 23 42 / 0.18);
+}
+
+/* FR : Styles de base appliqués à toute l'application. | EN: Base styles applied to the whole application. */
+@layer base {
+  /* FR : Réglages globaux du document HTML. | EN: Global settings for the HTML document. */
+  html {
+    /* FR : Active le défilement fluide vers les ancres. | EN: Enables smooth scrolling to anchors. */
+    scroll-behavior: smooth;
+    /* FR : Compense la hauteur du header collant lors du défilement vers une ancre. | EN: Offsets the sticky header height when scrolling to an anchor. */
+    scroll-padding-top: 5rem;
+  }
+  /* FR : Respecte la préférence de réduction des mouvements de l'utilisateur. | EN: Respects the user's reduced motion preference. */
+  @media (prefers-reduced-motion: reduce) {
+    /* FR : Désactive le défilement fluide quand les animations sont réduites. | EN: Disables smooth scrolling when animations are reduced. */
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  /* FR : Style par défaut du corps de page. | EN: Default page body style. */
+  body {
+    /* FR : Fond piloté par le token sémantique de surface. | EN: Background driven by the semantic surface token. */
+    background-color: var(--surface);
+    /* FR : Texte piloté par le token sémantique de texte courant. | EN: Text driven by the semantic body text token. */
+    color: var(--text-body);
+    /* FR : Utilise la police du thème avec les replis système prévus. | EN: Uses the theme font with the planned system fallbacks. */
+    font-family: var(--font-sans);
+    /* FR : Lisse le rendu des caractères sur les écrans haute densité. | EN: Smooths font rendering on high-density screens. */
+    -webkit-font-smoothing: antialiased;
+    /* FR : Garantit une hauteur minimale pour les pages courtes. | EN: Guarantees a minimum height for short pages. */
+    min-height: 100vh;
+  }
+  /* FR : Couleur de sélection de texte lisible dans les deux thèmes. | EN: Text selection color readable in both themes. */
+  ::selection {
+    /* FR : Fond rose très clair de la palette de marque. | EN: Very light pink background from the brand palette. */
+    background-color: var(--color-brand-200);
+    /* FR : Texte violet très foncé pour un contraste élevé. | EN: Very dark purple text for high contrast. */
+    color: var(--color-brand-950);
+  }
+  /* FR : Anneau de focus visible global pour tous les éléments interactifs. | EN: Global visible focus ring for all interactive elements. */
+  :focus-visible {
+    /* FR : Contour de 2 px dans la couleur de focus de la marque. | EN: 2 px outline in the brand focus color. */
+    outline: 2px solid var(--color-brand-500);
+    /* FR : Décolle le contour de l'élément pour rester lisible. | EN: Offsets the outline from the element to stay readable. */
+    outline-offset: 2px;
+  }
+}
