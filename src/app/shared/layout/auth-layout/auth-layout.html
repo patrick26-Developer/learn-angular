@@ -1,0 +1,70 @@
+<!-- FR : Lien d'évitement caché hors écran, révélé au focus clavier. | EN: Skip link hidden off-screen, revealed on keyboard focus. -->
+<a href="#contenu" class="fixed left-4 top-4 z-50 -translate-y-24 rounded-control bg-surface px-4 py-2 text-sm font-semibold text-text-strong shadow-card transition-transform duration-200 focus:translate-y-0 motion-reduce:transition-none">Aller au contenu</a>
+<!-- FR : Conteneur split-screen : colonne sur mobile, deux colonnes côte à côte sur grand écran. | EN: Split-screen container: single column on mobile, two columns side by side on large screens. -->
+<div class="flex min-h-screen flex-col bg-surface lg:flex-row">
+  <!-- FR : Panneau de marque décoratif affiché uniquement à partir du breakpoint lg. | EN: Decorative brand panel displayed only from the lg breakpoint. -->
+  <aside class="relative hidden overflow-hidden bg-linear-to-br from-brand-700 via-brand-600 to-brand-900 p-10 text-white lg:flex lg:w-1/2 lg:flex-col lg:justify-between xl:p-14">
+    <!-- FR : Lien de marque vers l'accueil en haut du panneau. | EN: Brand link to the home page at the top of the panel. -->
+    <a routerLink="/" aria-label="Atelier Angular — Accueil" class="inline-flex w-fit items-center gap-2 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700">
+      <!-- FR : Pastille « A » décorative sur fond translucide. | EN: Decorative "A" badge on a translucent background. -->
+      <span class="flex size-10 items-center justify-center rounded-control bg-white/15 text-lg font-semibold text-white" aria-hidden="true">A</span>
+      <!-- FR : Nom de la marque en blanc sur le panneau coloré. | EN: Brand name in white on the colored panel. -->
+      <span class="text-lg font-semibold tracking-tight">Atelier Angular</span>
+    </a>
+    <!-- FR : Bloc central avec l'accroche et les trois bénéfices du parcours. | EN: Central block with the pitch and the three benefits of the path. -->
+    <div class="max-w-lg">
+      <!-- FR : Accroche principale en texte simple : le h1 reste réservé à la page enfant. | EN: Main pitch as plain text: the h1 stays reserved for the child page. -->
+      <p class="text-3xl font-bold leading-tight tracking-tight xl:text-4xl">Apprenez Angular 22 en construisant une vraie application.</p>
+      <!-- FR : Sous-texte expliquant la promesse pédagogique. | EN: Subtext explaining the learning promise. -->
+      <p class="mt-4 text-base text-brand-100">Passez de la théorie à la pratique : chaque écran de ce projet est construit, testé et documenté pas à pas.</p>
+      <!-- FR : Liste des trois bénéfices avec rôle list explicite pour Safari. | EN: List of the three benefits with an explicit list role for Safari. -->
+      <ul role="list" class="mt-8 space-y-4">
+        <!-- FR : Parcourt les bénéfices déclarés dans le composant. | EN: Loops over the benefits declared in the component. -->
+        @for (benefit of benefits; track benefit) {
+          <!-- FR : Ligne de bénéfice avec icône de validation décorative. | EN: Benefit row with a decorative check icon. -->
+          <li class="flex items-start gap-3">
+            <!-- FR : Pastille de validation masquée aux lecteurs d'écran. | EN: Validation badge hidden from screen readers. -->
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-white" aria-hidden="true">
+              <!-- FR : Icône de coche décorative. | EN: Decorative check icon. -->
+              <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
+            </span>
+            <!-- FR : Texte du bénéfice. | EN: Benefit text. -->
+            <span class="text-sm font-medium text-white">{{ benefit }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+    <!-- FR : Lien de retour à l'accueil en bas du panneau, pour ne jamais laisser l'utilisateur sans issue. | EN: Link back to home at the bottom of the panel, so the user is never stuck. -->
+    <a routerLink="/" class="inline-flex w-fit items-center gap-2 rounded-control text-sm font-semibold text-brand-100 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700 motion-reduce:transition-none">
+      <!-- FR : Flèche de retour décorative. | EN: Decorative back arrow. -->
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+      <!-- FR : Libellé du lien de retour. | EN: Label of the return link. -->
+      Retour à l'accueil
+    </a>
+  </aside>
+  <!-- FR : Colonne de droite contenant l'en-tête mobile, le formulaire routé et la mention de bas de page. | EN: Right column containing the mobile header, the routed form and the footer note. -->
+  <div class="flex flex-1 flex-col">
+    <!-- FR : En-tête mobile avec la marque et le lien retour, masqué sur grand écran où le panneau de marque suffit. | EN: Mobile header with brand and return link, hidden on large screens where the brand panel is enough. -->
+    <header class="flex items-center justify-between gap-3 px-4 pt-6 sm:px-6 lg:hidden">
+      <!-- FR : Lien de marque vers l'accueil sur mobile. | EN: Brand link to home on mobile. -->
+      <a routerLink="/" aria-label="Atelier Angular — Accueil" class="inline-flex items-center gap-2 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <!-- FR : Pastille « A » décorative du logo mobile. | EN: Decorative "A" badge of the mobile logo. -->
+        <span class="flex size-9 items-center justify-center rounded-control bg-linear-to-br from-brand-500 to-brand-700 text-base font-semibold text-white shadow-card" aria-hidden="true">A</span>
+        <!-- FR : Nom de la marque sur mobile. | EN: Brand name on mobile. -->
+        <span class="text-base font-semibold tracking-tight text-text-strong">Atelier Angular</span>
+      </a>
+      <!-- FR : Lien de retour à l'accueil sur mobile. | EN: Link back to home on mobile. -->
+      <a routerLink="/" class="rounded-control px-2 py-2 text-sm font-semibold text-text-body transition-colors duration-200 hover:text-text-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface motion-reduce:transition-none">Accueil</a>
+    </header>
+    <!-- FR : Zone principale centrée qui accueille le formulaire dans une largeur maximale de 28rem. | EN: Centered main area hosting the form within a maximum width of 28rem. -->
+    <main id="contenu" tabindex="-1" class="flex flex-1 items-center justify-center px-4 py-10 outline-none sm:px-6 lg:px-10">
+      <!-- FR : Colonne de largeur maximale fixe pour garder des champs lisibles. | EN: Fixed max-width column to keep fields readable. -->
+      <div class="w-full max-w-md">
+        <!-- FR : Le routeur insère ici la page d'authentification enfant (Login, Register…). | EN: The router inserts the child authentication page here (Login, Register...). -->
+        <router-outlet />
+      </div>
+    </main>
+    <!-- FR : Mention discrète de bas de page rappelant le caractère fictif des données. | EN: Subtle footer note reminding that data is fictional. -->
+    <p class="px-4 pb-6 text-center text-xs text-text-muted sm:px-6 lg:px-10">Projet pédagogique open source — données de démonstration, aucune donnée réelle n'est collectée.</p>
+  </div>
+</div>
