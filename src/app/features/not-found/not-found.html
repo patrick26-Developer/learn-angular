@@ -1,0 +1,23 @@
+<!-- FR : Zone principale autonome, centrée verticalement et horizontalement sur toute la hauteur de l'écran. | EN: Standalone main area, vertically and horizontally centered across the full screen height. -->
+<main class="flex min-h-screen flex-col items-center justify-center bg-surface px-4 py-16 text-center sm:px-6">
+  <!-- FR : Lien de marque vers l'accueil en haut de la page 404. | EN: Brand link to the home page at the top of the 404 page. -->
+  <a routerLink="/" class="inline-flex items-center gap-2 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+    <!-- FR : Pastille « A » décorative en dégradé de marque. | EN: Decorative "A" badge with brand gradient. -->
+    <span class="flex size-9 items-center justify-center rounded-control bg-linear-to-br from-brand-500 to-brand-700 text-base font-semibold text-white shadow-card" aria-hidden="true">A</span>
+    <!-- FR : Nom du projet affiché à côté du logo. | EN: Project name displayed next to the logo. -->
+    <span class="text-base font-semibold tracking-tight text-text-strong">Atelier Angular</span>
+  </a>
+  <!-- FR : Code 404 géant purement décoratif, masqué aux lecteurs d'écran car le titre porte le sens. | EN: Giant 404 code purely decorative, hidden from screen readers because the heading carries the meaning. -->
+  <p aria-hidden="true" class="mt-10 bg-linear-to-br from-brand-500 to-brand-700 bg-clip-text text-7xl font-extrabold tracking-tight text-transparent sm:text-8xl">404</p>
+  <!-- FR : Titre unique de la page, explicite sur la cause de l'erreur. | EN: Single page heading, explicit about the cause of the error. -->
+  <h1 class="mt-4 text-balance text-3xl font-semibold tracking-tight text-text-strong sm:text-4xl">Cette page n'existe pas (ou plus).</h1>
+  <!-- FR : Phrase rassurante expliquant quoi faire ensuite. | EN: Reassuring sentence explaining what to do next. -->
+  <p class="mt-4 max-w-md text-pretty text-base text-text-body">L'adresse demandée est peut-être erronée, ou la page a été déplacée. Revenez à l'accueil pour continuer à découvrir Angular, ou connectez-vous pour retrouver votre espace apprenant.</p>
+  <!-- FR : Deux liens de sortie pour ne jamais laisser l'utilisateur dans un cul-de-sac. | EN: Two exit links so the user is never stuck in a dead end. -->
+  <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+    <!-- FR : Lien principal de retour à l'accueil. | EN: Primary link back to the home page. -->
+    <a routerLink="/" class="inline-flex h-11 items-center justify-center rounded-control bg-primary px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface motion-reduce:transition-none">Retour à l'accueil</a>
+    <!-- FR : Lien secondaire vers la connexion. | EN: Secondary link to the login page. -->
+    <a routerLink="/auth/login" class="inline-flex h-11 items-center justify-center rounded-control border border-border-strong bg-surface-raised px-4 text-sm font-semibold text-text-strong transition-colors duration-200 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface motion-reduce:transition-none">Se connecter</a>
+  </div>
+</main>
