@@ -1,30 +1,56 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+/* FR : Configuration TypeScript de l'espace de travail Angular. | EN: TypeScript configuration for the Angular workspace. */
+// FR : Active la sauvegarde automatique dans l'éditeur lors de la compilation. | EN: Enables automatic saving in the editor during compilation.
 {
-  "compileOnSave": false,
+  // FR : Autorise la compilation à la volée dans l'IDE. | EN: Allows on-save compilation in the IDE.
+  "compileOnSave": false, // FR : Désactivé pour laisser la CLI piloter les builds. | EN: Disabled so the CLI drives builds.
+  // FR : Options communes à tous les projets TypeScript du dépôt. | EN: Options shared by all TypeScript projects in the repo.
   "compilerOptions": {
+    // FR : Interdit de redéclarer un membre sans le mot-clé override. | EN: Forbids overriding a member without the override keyword.
     "noImplicitOverride": true,
+    // FR : Interdit l'accès aux propriétés via une signature d'index non déclarée. | EN: Forbids accessing properties through an undeclared index signature.
     "noPropertyAccessFromIndexSignature": true,
+    // FR : Oblige chaque branche d'une fonction à retourner une valeur. | EN: Requires every function branch to return a value.
     "noImplicitReturns": true,
+    // FR : Signale les cas de switch qui tombent dans le suivant. | EN: Reports switch cases that fall through to the next one.
     "noFallthroughCasesInSwitch": true,
+    // FR : Ignore la vérification des fichiers de types des dépendances. | EN: Skips type checking of dependency declaration files.
     "skipLibCheck": true,
+    // FR : Garantit que chaque fichier peut être transpilé isolément. | EN: Ensures each file can be transpiled in isolation.
     "isolatedModules": true,
+    // FR : Active les décorateurs expérimentaux utilisés par Angular. | EN: Enables experimental decorators used by Angular.
     "experimentalDecorators": true,
+    // FR : Génère des helpers d'import compacts. | EN: Emits compact import helpers.
     "importHelpers": true,
+    // FR : Cible JavaScript ES2022 pour le navigateur et Node. | EN: Targets ES2022 JavaScript for browsers and Node.
     "target": "ES2022",
-    "module": "preserve"
+    // FR : Conserve la syntaxe des modules pour le bundler. | EN: Preserves module syntax for the bundler.
+    "module": "preserve",
+    // FR : Active toutes les vérifications strictes de TypeScript. | EN: Enables all strict TypeScript checks.
+    "strict": true
   },
+  // FR : Options spécifiques au compilateur de templates Angular. | EN: Options specific to the Angular template compiler.
   "angularCompilerOptions": {
+    // FR : Désactive les identifiants legacy de messages i18n. | EN: Disables legacy message ID formatting for i18n.
     "enableI18nLegacyMessageIdFormat": false,
+    // FR : Vérifie strictement les types des jetons injectés. | EN: Strictly checks injected token types.
     "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true
+    // FR : Vérifie strictement les modificateurs des inputs. | EN: Strictly checks input access modifiers.
+    "strictInputAccessModifiers": true,
+    // FR : Vérifie strictement les types dans les templates HTML. | EN: Strictly checks types inside HTML templates.
+    "strictTemplates": true
   },
+  // FR : Liste vide car les fichiers sont déclarés par les projets référencés. | EN: Empty list because files are declared by referenced projects.
   "files": [],
+  // FR : Projets TypeScript rattachés à cette configuration racine. | EN: TypeScript projects attached to this root configuration.
   "references": [
+    // FR : Projet de l'application (sources hors tests). | EN: Application project (sources without tests).
     {
+      // FR : Chemin vers la configuration de l'application. | EN: Path to the application configuration.
       "path": "./tsconfig.app.json"
     },
+    // FR : Projet des tests unitaires (Vitest). | EN: Unit test project (Vitest).
     {
+      // FR : Chemin vers la configuration des tests. | EN: Path to the test configuration.
       "path": "./tsconfig.spec.json"
     }
   ]
