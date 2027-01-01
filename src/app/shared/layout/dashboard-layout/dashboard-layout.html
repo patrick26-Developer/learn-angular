@@ -1,0 +1,154 @@
+<!-- FR : Lien d'évitement caché hors écran, révélé au focus clavier, premier élément focusable du layout. | EN: Skip link hidden off-screen, revealed on keyboard focus, first focusable element of the layout. -->
+<a href="#contenu" class="fixed left-4 top-4 z-50 -translate-y-24 rounded-control bg-surface px-4 py-2 text-sm font-semibold text-text-strong shadow-card transition-transform duration-200 focus:translate-y-0 motion-reduce:transition-none">Aller au contenu</a>
+<!-- FR : Sidebar fixe de 260 px affichée à partir du breakpoint lg. | EN: Fixed 260 px sidebar displayed from the lg breakpoint. -->
+<aside class="fixed inset-y-0 left-0 z-40 hidden w-[260px] flex-col border-r border-border-subtle bg-surface lg:flex">
+  <!-- FR : En-tête de la sidebar avec le logo cliquable vers la vue d'ensemble. | EN: Sidebar header with the logo linking to the overview. -->
+  <div class="flex h-16 items-center border-b border-border-subtle px-5">
+    <!-- FR : Lien de marque vers la vue d'ensemble du tableau de bord. | EN: Brand link to the dashboard overview. -->
+    <a routerLink="overview" class="inline-flex items-center gap-2 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+      <!-- FR : Pastille « A » décorative en dégradé de marque. | EN: Decorative "A" badge with brand gradient. -->
+      <span class="flex size-9 items-center justify-center rounded-control bg-linear-to-br from-brand-500 to-brand-700 text-base font-semibold text-white shadow-card" aria-hidden="true">A</span>
+      <!-- FR : Nom du projet affiché dans la sidebar. | EN: Project name displayed in the sidebar. -->
+      <span class="text-base font-semibold tracking-tight text-text-strong">Atelier Angular</span>
+    </a>
+  </div>
+  <!-- FR : Navigation principale du tableau de bord en version desktop. | EN: Main dashboard navigation in desktop form. -->
+  <nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Navigation du tableau de bord">
+    <!-- FR : Liste verticale des trois destinations du tableau de bord. | EN: Vertical list of the three dashboard destinations. -->
+    <ul role="list" class="space-y-1">
+      <!-- FR : Parcourt les éléments de navigation déclarés dans le composant. | EN: Loops over the navigation items declared in the component. -->
+      @for (item of navItems; track item.link) {
+        <!-- FR : Élément de liste contenant un lien relatif avec état actif. | EN: List item containing a relative link with active state. -->
+        <li>
+          <!-- FR : Lien de navigation ; aria-current et les classes suivent l'état actif du routeur. | EN: Navigation link; aria-current and classes follow the router active state. -->
+          <a [routerLink]="item.link" routerLinkActive #rla="routerLinkActive" [routerLinkActiveOptions]="{ exact: true }" [attr.aria-current]="rla.isActive ? 'page' : null" [class]="navLinkClasses(rla.isActive)">
+            <!-- FR : Icône décorative du lien, masquée aux lecteurs d'écran. | EN: Decorative link icon, hidden from screen readers. -->
+            <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="item.iconPath" /></svg>
+            <!-- FR : Libellé textuel du lien de navigation. | EN: Textual label of the navigation link. -->
+            <span>{{ item.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+  <!-- FR : Carte utilisateur épinglée en bas de la sidebar, avec données de démonstration. | EN: User card pinned at the bottom of the sidebar, with demo data. -->
+  <div class="border-t border-border-subtle p-4">
+    <!-- FR : Ligne avatar décoratif et identité de l'utilisatrice de démonstration. | EN: Row with decorative avatar and demo user identity. -->
+    <div class="flex items-center gap-3">
+      <!-- FR : Avatar décoratif car le nom est déjà affiché à côté. | EN: Decorative avatar because the name is already displayed next to it. -->
+      <app-avatar [name]="demoUser.name" size="md" [decorative]="true" />
+      <!-- FR : Bloc nom et rôle, tronqué si l'espace manque. | EN: Name and role block, truncated if space runs out. -->
+      <div class="min-w-0 flex-1">
+        <!-- FR : Nom complet de l'utilisatrice de démonstration. | EN: Full name of the demo user. -->
+        <p class="truncate text-sm font-semibold text-text-strong">{{ demoUser.name }}</p>
+        <!-- FR : Badge de rôle pour distinguer le compte de démonstration. | EN: Role badge to distinguish the demo account. -->
+        <div class="mt-1"><app-badge variant="brand">{{ demoUser.role }}</app-badge></div>
+      </div>
+    </div>
+    <!-- FR : Bouton de déconnexion (renvoie à l'accueil en Phase 2, appellera AuthService en Phase 3). | EN: Logout button (returns home in Phase 2, will call AuthService in Phase 3). -->
+    <button type="button" class="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-control border border-border-subtle px-3 text-sm font-semibold text-text-body transition-colors duration-200 hover:bg-surface-muted hover:text-text-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface motion-reduce:transition-none" (click)="onLogout()">
+      <!-- FR : Icône décorative de sortie. | EN: Decorative sign-out icon. -->
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="logoutIconPath" /></svg>
+      <!-- FR : Libellé du bouton de déconnexion. | EN: Label of the logout button. -->
+      Se déconnecter
+    </button>
+  </div>
+</aside>
+<!-- FR : Conteneur du tiroir mobile toujours présent pour que aria-controls pointe vers un identifiant valide. | EN: Mobile drawer container always present so aria-controls points to a valid identifier. -->
+<div id="dashboard-drawer" class="lg:hidden">
+  <!-- FR : Le tiroir n'est rendu dans le DOM que lorsqu'il est ouvert. | EN: The drawer is rendered in the DOM only when open. -->
+  @if (drawerOpen()) {
+    <!-- FR : Calque plein écran contenant l'overlay et le panneau latéral mobile. | EN: Full-screen layer containing the overlay and the mobile side panel. -->
+    <div class="fixed inset-0 z-50">
+      <!-- FR : Overlay cliquable hors navigation clavier, masqué aux technologies d'assistance. | EN: Clickable overlay outside keyboard navigation, hidden from assistive technologies. -->
+      <button type="button" tabindex="-1" aria-hidden="true" class="absolute inset-0 cursor-default bg-slate-950/50" (click)="closeDrawer()"></button>
+      <!-- FR : Panneau latéral mobile en dialogue modal avec piège de focus. | EN: Mobile side panel as a modal dialog with a focus trap. -->
+      <aside #drawer role="dialog" aria-modal="true" aria-label="Navigation du tableau de bord" class="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-border-subtle bg-surface shadow-card">
+        <!-- FR : En-tête du tiroir avec la marque et le bouton de fermeture. | EN: Drawer header with the brand and the close button. -->
+        <div class="flex h-16 items-center justify-between gap-3 border-b border-border-subtle px-4">
+          <!-- FR : Lien de marque vers la vue d'ensemble, qui referme le tiroir après le clic. | EN: Brand link to the overview, which closes the drawer after clicking. -->
+          <a routerLink="overview" (click)="closeDrawer()" class="inline-flex items-center gap-2 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <!-- FR : Pastille « A » décorative du tiroir mobile. | EN: Decorative "A" badge of the mobile drawer. -->
+            <span class="flex size-9 items-center justify-center rounded-control bg-linear-to-br from-brand-500 to-brand-700 text-base font-semibold text-white shadow-card" aria-hidden="true">A</span>
+            <!-- FR : Nom du projet dans le tiroir mobile. | EN: Project name in the mobile drawer. -->
+            <span class="text-base font-semibold tracking-tight text-text-strong">Atelier Angular</span>
+          </a>
+          <!-- FR : Bouton de fermeture du tiroir qui reçoit le focus à l'ouverture. | EN: Drawer close button that receives focus on opening. -->
+          <button #closeDrawerButton type="button" class="inline-flex size-10 items-center justify-center rounded-control text-text-body transition-colors duration-200 hover:bg-surface-muted hover:text-text-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface motion-reduce:transition-none" aria-label="Fermer le menu" (click)="closeDrawer()">
+            <!-- FR : Icône de fermeture décorative. | EN: Decorative close icon. -->
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <!-- FR : Navigation du tiroir mobile, identique à la navigation desktop. | EN: Mobile drawer navigation, identical to the desktop navigation. -->
+        <nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Navigation du tableau de bord (mobile)">
+          <!-- FR : Liste verticale des destinations dans le tiroir mobile. | EN: Vertical list of destinations in the mobile drawer. -->
+          <ul role="list" class="space-y-1">
+            <!-- FR : Parcourt les éléments de navigation déclarés dans le composant. | EN: Loops over the navigation items declared in the component. -->
+            @for (item of navItems; track item.link) {
+              <!-- FR : Élément de liste du tiroir mobile. | EN: List item of the mobile drawer. -->
+              <li>
+                <!-- FR : Lien de navigation qui referme le tiroir après le clic. | EN: Navigation link that closes the drawer after clicking. -->
+                <a [routerLink]="item.link" routerLinkActive #rlaMobile="routerLinkActive" [routerLinkActiveOptions]="{ exact: true }" [attr.aria-current]="rlaMobile.isActive ? 'page' : null" [class]="navLinkClasses(rlaMobile.isActive)" (click)="closeDrawer()">
+                  <!-- FR : Icône décorative du lien dans le tiroir. | EN: Decorative link icon in the drawer. -->
+                  <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="item.iconPath" /></svg>
+                  <!-- FR : Libellé textuel du lien dans le tiroir. | EN: Textual label of the link in the drawer. -->
+                  <span>{{ item.label }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+        <!-- FR : Carte utilisateur du tiroir mobile. | EN: User card of the mobile drawer. -->
+        <div class="border-t border-border-subtle p-4">
+          <!-- FR : Identité de l'utilisatrice de démonstration dans le tiroir. | EN: Demo user identity in the drawer. -->
+          <div class="flex items-center gap-3">
+            <!-- FR : Avatar décoratif du tiroir. | EN: Decorative avatar of the drawer. -->
+            <app-avatar [name]="demoUser.name" size="md" [decorative]="true" />
+            <!-- FR : Nom et rôle dans le tiroir. | EN: Name and role in the drawer. -->
+            <div class="min-w-0 flex-1">
+              <!-- FR : Nom complet de l'utilisatrice. | EN: Full name of the user. -->
+              <p class="truncate text-sm font-semibold text-text-strong">{{ demoUser.name }}</p>
+              <!-- FR : Badge de rôle. | EN: Role badge. -->
+              <div class="mt-1"><app-badge variant="brand">{{ demoUser.role }}</app-badge></div>
+            </div>
+          </div>
+          <!-- FR : Bouton de déconnexion du tiroir mobile. | EN: Logout button of the mobile drawer. -->
+          <button type="button" class="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-control border border-border-subtle px-3 text-sm font-semibold text-text-body transition-colors duration-200 hover:bg-surface-muted hover:text-text-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface motion-reduce:transition-none" (click)="onLogout()">
+            <!-- FR : Icône décorative de sortie. | EN: Decorative sign-out icon. -->
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="logoutIconPath" /></svg>
+            <!-- FR : Libellé du bouton de déconnexion. | EN: Label of the logout button. -->
+            Se déconnecter
+          </button>
+        </div>
+      </aside>
+    </div>
+  }
+</div>
+<!-- FR : Colonne principale décalée de la largeur de la sidebar sur grand écran. | EN: Main column shifted by the sidebar width on large screens. -->
+<div class="flex min-h-screen flex-col lg:pl-[260px]">
+  <!-- FR : Barre supérieure collante avec le bouton hamburger, le titre de l'espace et le rappel utilisateur. | EN: Sticky top bar with the hamburger button, the space title and the user reminder. -->
+  <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border-subtle bg-surface px-4 sm:px-6 lg:px-8">
+    <!-- FR : Bouton hamburger mobile ouvrant le tiroir, masqué sur grand écran. | EN: Mobile hamburger button opening the drawer, hidden on large screens. -->
+    <button #drawerButton type="button" class="inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-border-subtle bg-surface text-text-strong transition-colors duration-200 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface lg:hidden motion-reduce:transition-none" aria-controls="dashboard-drawer" [attr.aria-expanded]="drawerOpen() ? 'true' : 'false'" [attr.aria-label]="drawerOpen() ? 'Fermer le menu' : 'Ouvrir le menu'" (click)="openDrawer()">
+      <!-- FR : Icône hamburger décorative. | EN: Decorative hamburger icon. -->
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+    <!-- FR : Libellé de l'espace connecté en texte simple : le h1 reste porté par la page enfant. | EN: Connected space label as plain text: the h1 stays owned by the child page. -->
+    <p class="text-sm font-semibold text-text-strong sm:text-base">Espace apprenant</p>
+    <!-- FR : Rappel utilisateur aligné à droite de la topbar. | EN: User reminder aligned to the right of the top bar. -->
+    <div class="ml-auto flex items-center gap-2">
+      <!-- FR : Avatar décoratif de la topbar. | EN: Decorative avatar of the top bar. -->
+      <app-avatar [name]="demoUser.name" size="sm" [decorative]="true" />
+      <!-- FR : Nom affiché à partir du breakpoint sm pour gagner de la place sur mobile. | EN: Name displayed from the sm breakpoint to save room on mobile. -->
+      <span class="hidden text-sm font-medium text-text-body sm:inline">{{ demoUser.name }}</span>
+    </div>
+  </header>
+  <!-- FR : Zone de contenu principale ciblée par le lien d'évitement. | EN: Main content area targeted by the skip link. -->
+  <main id="contenu" tabindex="-1" class="flex-1 outline-none">
+    <!-- FR : Conteneur centré de largeur maximale 72rem avec marges responsives. | EN: Centered container with a 72rem maximum width and responsive padding. -->
+    <div class="mx-auto w-full max-w-6xl px-4 py-6 lg:px-8 lg:py-8">
+      <!-- FR : Le routeur insère ici la page enfant du tableau de bord. | EN: The router inserts the dashboard child page here. -->
+      <router-outlet />
+    </div>
+  </main>
+</div>
