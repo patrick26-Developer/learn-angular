@@ -21,7 +21,7 @@ Le projet est **documentation-first** : aucune fonctionnalité n'est codée avan
 | Licence | [MIT](./LICENSE) |
 | Documentation (`docs/`) | ✅ Prête — 15 guides + journal de bord |
 | Scaffold Angular 22.3 + Tailwind 4 + SSR | ✅ Généré par Angular CLI |
-| Application (composants, pages, auth, dashboard) | ⏳ À venir — voir la [feuille de route](./docs/11-parcours-apprentissage.md) |
+| Application | 🚧 Phase 1 ✅ — landing publique prérendue, design tokens, `Button`/`Spinner`, layout public, routage lazy — Phases 2 à 7 à venir, voir la [feuille de route](./docs/11-parcours-apprentissage.md) |
 
 ---
 

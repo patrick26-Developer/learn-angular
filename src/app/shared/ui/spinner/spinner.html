@@ -1,0 +1,7 @@
+<!-- FR : Conteneur accessible annonçant le chargement aux technologies d'assistance. | EN: Accessible container announcing loading to assistive technologies. -->
+<span class="inline-flex items-center justify-center align-middle" role="status">
+  <!-- FR : Cercle animé purement décoratif, masqué aux lecteurs d'écran. | EN: Purely decorative animated ring, hidden from screen readers. -->
+  <span [class]="ringClasses()" aria-hidden="true"></span>
+  <!-- FR : Libellé masqué visuellement mais lu par les lecteurs d'écran. | EN: Label visually hidden but read by screen readers. -->
+  <span class="sr-only">{{ label() }}</span>
+</span>

@@ -1,13 +1,57 @@
 <!doctype html>
-<html lang="en">
+<!-- FR : Déclare la langue française pour les lecteurs d'écran et le SEO. | EN: Declares French as the document language for screen readers and SEO. -->
+<html lang="fr">
   <head>
+    <!-- FR : Encode les caractères en UTF-8. | EN: Encodes characters as UTF-8. -->
     <meta charset="utf-8" />
-    <title>LearnAngular</title>
+    <!-- FR : Titre provisoire de l'onglet, remplacé ensuite par le routeur. | EN: Temporary tab title, later replaced by the router. -->
+    <title>Atelier Angular</title>
+    <!-- FR : Base des URL de l'application, nécessaire au routeur. | EN: Application base URL, required by the router. -->
     <base href="/" />
+    <!-- FR : Rend la page responsive sur mobile et tablette. | EN: Makes the page responsive on mobile and tablet. -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- FR : Décrit l'application pour les moteurs de recherche. | EN: Describes the application for search engines. -->
+    <meta
+      name="description"
+      content="Atelier Angular : apprenez Angular 22 et Tailwind CSS 4 en construisant une vraie application — authentification, dashboard, SSR et tests."
+    />
+    <!-- FR : Métadonnées Open Graph : type du contenu partagé. | EN: Open Graph metadata: type of shared content. -->
+    <meta property="og:type" content="website" />
+    <!-- FR : Métadonnées Open Graph : langue du contenu partagé. | EN: Open Graph metadata: language of shared content. -->
+    <meta property="og:locale" content="fr_FR" />
+    <!-- FR : Métadonnées Open Graph : titre affiché lors des partages. | EN: Open Graph metadata: title shown when shared. -->
+    <meta property="og:title" content="Atelier Angular" />
+    <!-- FR : Métadonnées Open Graph : description affichée lors des partages. | EN: Open Graph metadata: description shown when shared. -->
+    <meta
+      property="og:description"
+      content="Apprenez Angular 22 et Tailwind CSS 4 en construisant une vraie application, avec authentification, dashboard et SSR."
+    />
+    <!-- FR : Conserve le favicon fourni par le scaffold Angular. | EN: Keeps the favicon provided by the Angular scaffold. -->
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <!-- FR : Script anti-FOUC : applique le thème sombre avant le premier rendu. | EN: Anti-FOUC script: applies the dark theme before the first paint. -->
+    <script>
+      // FR : Fonction anonyme exécutée immédiatement, avant que la page ne soit peinte. | EN: Anonymous function executed immediately, before the page is painted.
+      (function () {
+        // FR : Isole les accès au stockage pour ne jamais casser la page. | EN: Isolates storage access so the page never breaks.
+        try {
+          // FR : Lit la préférence de thème enregistrée par l'application. | EN: Reads the theme preference saved by the application.
+          var stored = localStorage.getItem('atelier-angular:theme');
+          // FR : Détecte la préférence sombre du système d'exploitation. | EN: Detects the operating system's dark preference.
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          // FR : Ajoute la classe .dark si le thème sombre est demandé ou hérité du système. | EN: Adds the .dark class if dark theme is requested or inherited from the system.
+          if (stored === 'dark' || ((stored === 'system' || !stored) && prefersDark)) {
+            // FR : La classe .dark pilote les tokens sémantiques Tailwind. | EN: The .dark class drives the Tailwind semantic tokens.
+            document.documentElement.classList.add('dark');
+          }
+          // FR : Bloque si localStorage est indisponible (navigation privée stricte). | EN: Catches failures when localStorage is unavailable (strict private browsing).
+        } catch {
+          // FR : Aucun traitement : le thème clair par défaut reste appliqué. | EN: No action: the default light theme remains applied.
+        }
+      })(); // FR : Fin et exécution immédiate de la fonction anti-FOUC. | EN: End and immediate execution of the anti-FOUC function.
+    </script>
   </head>
   <body>
+    <!-- FR : Point de montage de l'application Angular. | EN: Mount point of the Angular application. -->
     <app-root></app-root>
   </body>
 </html>

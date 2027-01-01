@@ -1,0 +1,10 @@
+<!-- FR : Bouton natif pour conserver clavier, focus et soumission de formulaire. | EN: Native button preserving keyboard, focus and form submission. -->
+<button [type]="type()" [class]="classes()" [disabled]="isDisabled()" [attr.aria-busy]="loading() ? 'true' : null">
+  <!-- FR : Affiche un spinner décoratif pendant le chargement, masqué aux lecteurs d'écran. | EN: Shows a decorative spinner while loading, hidden from screen readers. -->
+  @if (loading()) {
+    <!-- FR : Le spinner hérite de la couleur du texte du bouton. | EN: The spinner inherits the button text color. -->
+    <app-spinner size="sm" aria-hidden="true" />
+  }
+  <!-- FR : Projette le libellé et les éventuelles icônes fournis par l'appelant. | EN: Projects the label and optional icons supplied by the caller. -->
+  <ng-content />
+</button>
