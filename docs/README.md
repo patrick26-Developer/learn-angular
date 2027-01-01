@@ -98,7 +98,7 @@ Chaque guide suit une structure stable :
 
 Les blocs de code dans les docs sont **illustratifs** tant que la phase correspondante n'est pas implémentée. Le code réel sera écrit phase par phase, en suivant [le parcours](./11-parcours-apprentissage.md) et [le cahier des charges](./10-projet-fil-rouge.md). Si un extrait de doc et le code divergent, **le code et la documentation officielle Angular v22 font foi** — et on corrige la doc.
 
-> **État réel du dépôt au 1er janvier 2027** : le scaffold Angular 22.3 + Tailwind 4 + SSR existe, la documentation est prête, **aucune fonctionnalité applicative n'est encore codée**. C'est volontaire : *documentation-first*.
+> **État réel du dépôt au 1er janvier 2027** : documentation complète, **Phase 1 — Fondations livrée** (TypeScript strict, tokens Tailwind clair/sombre, `Button` + `Spinner`, `PublicLayout`, landing page `Home` prérendue, routage lazy). Les routes `/auth/login` et `/auth/register` sont des pages provisoires en attendant la Phase 3. Prochaine étape : **Phase 2 — Routing avancé, layouts & UI kit** (voir [JOURNAL.md](./JOURNAL.md)).
 
 ---
 
@@ -157,4 +157,4 @@ Pour éviter toute ambiguïté, voici les noms fixés (détails et justification
 
 ## 9. Prochaine action
 
-> Lisez [01 — Comprendre Angular](./01-comprendre-angular.md) puis [03 — Architecture & arborescence](./03-architecture-arborescence.md), ouvrez [le journal](./JOURNAL.md), et c'est parti pour la **Phase 0** du [parcours](./11-parcours-apprentissage.md).
+> La Phase 1 est terminée : lisez [le journal de la Phase 1](./journal/2027-01-01-phase-1-fondations.md), puis lancez `npm start` pour explorer la page d'accueil. Ensuite, ouvrez [le journal de bord](./JOURNAL.md) et attaquez la **Phase 2 — Routing avancé, layouts & UI kit** du [parcours](./11-parcours-apprentissage.md).

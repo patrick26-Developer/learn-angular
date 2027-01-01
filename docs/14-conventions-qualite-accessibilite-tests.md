@@ -60,6 +60,7 @@ src/app/
 - Éviter les `enum` : préférer les unions de chaînes (`'light' | 'dark' | 'system'`) — plus simples à sérialiser en JSON et à afficher.
 - Pas de `!` (assertion non-null) sans raison ; préférer une garde explicite.
 - Fonctions petites, nommées par un verbe (`safeReturnUrl`, `formatActivityDate`), une seule responsabilité.
+- **Commentaires bilingues FR/EN** (décision D-012) : chaque ligne de code porte un commentaire qui explique son rôle, en français puis en anglais — `// FR : … | EN: …` en TypeScript, `/* FR : … | EN: … */` en CSS et JSONC, `<!-- FR : … | EN: … -->` en HTML. Cette convention pédagogique s'applique à tous les fichiers du dépôt ; ne pas lancer de formateur qui supprimerait ou casserait ces commentaires.
 
 ---
 
@@ -91,6 +92,7 @@ src/app/
 - Images : `alt` utile (ou `alt=""` si décoratif), dimensions explicites.
 - Attributs ARIA seulement quand le HTML natif ne suffit pas ; ne jamais cacher le focus (`outline-none` sans remplacement).
 - Classes Tailwind : **littérales et complètes** (dictionnaires dans le TS si variantes), pas de concaténation dynamique.
+- Commentaires HTML bilingues `<!-- FR : … | EN: … -->` au-dessus de chaque élément ou bloc logique ; ils restent présents dans le HTML prérendu (volume à surveiller en Phase 6).
 
 ### 3.3 Services et état
 

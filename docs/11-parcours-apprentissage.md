@@ -61,7 +61,7 @@
 
 ---
 
-### Phase 1 — Fondations
+### Phase 1 — Fondations ✅
 
 **Objectif** : nettoyer le scaffold, poser l'identité visuelle (tokens Tailwind), afficher un premier écran d'accueil et un premier composant réutilisable, brancher le routeur.
 
@@ -69,19 +69,21 @@
 
 **Tâches**
 
-- [ ] **TypeScript strict** : ajouter `"strict": true` et `"strictTemplates": true` dans `tsconfig.json`, corriger les erreurs, `npm run build`.
-- [ ] **Nettoyer le placeholder** :
+- [x] **TypeScript strict** : ajouter `"strict": true` et `"strictTemplates": true` dans `tsconfig.json`, corriger les erreurs, `npm run build`.
+- [x] **Nettoyer le placeholder** :
   - remplacer `src/app/app.html` par `<router-outlet />` ;
   - supprimer `src/app/app.css` et `styleUrl` dans `app.ts` ;
   - supprimer `title = signal('learn-angular')` dans `app.ts` ;
   - réécrire `app.spec.ts` (création de l'app + présence du `router-outlet`).
-- [ ] **`index.html`** : `lang="fr"`, `<title>` provisoire « Atelier Angular », meta description, favicon à conserver pour l'instant, script anti-FOUC du thème.
-- [ ] **Tokens Tailwind** dans `src/styles.css` : `@custom-variant dark`, variables sémantiques, `@theme inline`, palette `brand-*`, rayons, ombre (voir doc 06 §3). Vérifier quelques classes (`bg-surface-raised`, `text-text-strong`, `bg-brand-600`, `rounded-card`).
-- [ ] **Style de base** : `body` (fond, texte, police), focus visible, `::selection`, lien d'évitement si le layout n'est pas encore là.
-- [ ] **Générer et coder** `shared/ui/button` (variantes, tailles, loading, disabled, focus, test Vitest simple) + `shared/ui/spinner` (utilisé par le bouton).
-- [ ] **Générer et coder** `shared/layout/public-layout` (navbar responsive avec menu mobile, thème branché plus tard en Phase 5, `<router-outlet />`, footer) et `features/home` (version 1 : hero + 3 arguments + CTA + footer via layout).
-- [ ] **Configurer le routeur** : `app.routes.ts` avec route `''` → `PublicLayout` → enfant `''` → `Home` (lazy), `app.config.ts` avec `withComponentInputBinding()` et `withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })`.
-- [ ] Mettre à jour `docs/JOURNAL.md` + commit (`chore: clean scaffold`, `feat(ui): add button`, `feat(layout): add public layout`, `feat(home): add landing hero`).
+- [x] **`index.html`** : `lang="fr"`, `<title>` provisoire « Atelier Angular », meta description, favicon à conserver pour l'instant, script anti-FOUC du thème.
+- [x] **Tokens Tailwind** dans `src/styles.css` : `@custom-variant dark`, variables sémantiques, `@theme inline`, palette `brand-*`, rayons, ombre (voir doc 06 §3). Vérifier quelques classes (`bg-surface-raised`, `text-text-strong`, `bg-brand-600`, `rounded-card`).
+- [x] **Style de base** : `body` (fond, texte, police), focus visible, `::selection`, lien d'évitement si le layout n'est pas encore là.
+- [x] **Générer et coder** `shared/ui/button` (variantes, tailles, loading, disabled, focus, test Vitest simple) + `shared/ui/spinner` (utilisé par le bouton).
+- [x] **Générer et coder** `shared/layout/public-layout` (navbar responsive avec menu mobile, thème branché plus tard en Phase 5, `<router-outlet />`, footer) et `features/home` (version 1 : hero + 3 arguments + CTA + footer via layout).
+- [x] **Configurer le routeur** : `app.routes.ts` avec route `''` → `PublicLayout` → enfant `''` → `Home` (lazy), `app.config.ts` avec `withComponentInputBinding()` et `withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })`.
+- [x] Mettre à jour `docs/JOURNAL.md` + commit (`chore: clean scaffold`, `feat(ui): add button`, `feat(layout): add public layout`, `feat(home): add landing hero`).
+
+> **Note Phase 1** : les CTA `/auth/login` et `/auth/register` mènent pour l'instant à une page provisoire `ComingSoon` (décision D-011), remplacée par les vrais écrans en Phase 3. La landing page livrée est plus complète que la « version 1 » demandée (6 fonctionnalités, parcours en 8 phases, FAQ, CTA final). Voir le [journal de la Phase 1](./journal/2027-01-01-phase-1-fondations.md).
 
 **Exercices**
 
@@ -92,11 +94,11 @@
 
 **Critères de sortie**
 
-- [ ] `npm start` affiche une page d'accueil cohérente en clair et en sombre, à 375 px et 1440 px.
-- [ ] `npm test` et `npm run build` passent (avec `strict`).
-- [ ] Le bouton est accessible au clavier, focus visible, état `loading` visuel.
-- [ ] Aucun reste du placeholder Angular dans `app.html` / `app.ts` / `app.spec.ts`.
-- [ ] Au moins 2 commits propres + journal à jour.
+- [x] `npm start` affiche une page d'accueil cohérente en clair et en sombre, à 375 px et 1440 px.
+- [x] `npm test` et `npm run build` passent (avec `strict`).
+- [x] Le bouton est accessible au clavier, focus visible, état `loading` visuel.
+- [x] Aucun reste du placeholder Angular dans `app.html` / `app.ts` / `app.spec.ts`.
+- [x] Au moins 2 commits propres + journal à jour.
 
 ---
 

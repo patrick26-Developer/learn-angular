@@ -9,9 +9,9 @@
 
 | Élément | Valeur |
 | --- | --- |
-| Phase en cours | **Phase 0 — Cadrage & documentation** ✅ terminée → **Phase 1 — Fondations** à démarrer |
+| Phase en cours | **Phase 1 — Fondations** ✅ terminée → **Phase 2 — Routing avancé, layouts & UI kit** à démarrer |
 | Dernière mise à jour | 2027-01-01 |
-| Version applicative | — (aucune fonctionnalité codée) |
+| Version applicative | `0.1.0-dev` — Phase 1 (landing publique prérendue) |
 | Branche principale | `main` |
 | Dépôt | <https://github.com/patrick26-Developer/learn-angular> (public) |
 | Licence | MIT |
@@ -21,8 +21,8 @@
 | Phase | Contenu | Statut |
 | --- | --- | --- |
 | 0 | Cadrage, documentation, dépôt GitHub, licence MIT | ✅ Terminé |
-| 1 | Fondations : shell, design tokens, Home, premier composant UI, routing de base | ⏳ À démarrer |
-| 2 | Routing avancé, layouts, UI kit, 404, page design system | ⬜ À venir |
+| 1 | Fondations : shell, design tokens, Home, premier composant UI, routing de base | ✅ Terminé |
+| 2 | Routing avancé, layouts, UI kit, 404, page design system | ⏳ À démarrer |
 | 3 | Écrans d'auth + formulaires validés (sans logique serveur) | ⬜ À venir |
 | 4 | Services, mock API, AuthService, guards, OTP, reset | ⬜ À venir |
 | 5 | Dashboard connecté, profil, paramètres, thème, données mock | ⬜ À venir |
@@ -47,6 +47,8 @@ Détail des phases : [11 — Parcours d'apprentissage](./11-parcours-apprentissa
 | D-008 | 2027-01-01 | Interface en **français**, vouvoiement ; code et API en anglais | Cohérence produit et professionnalisme | Copie UI en français, noms techniques en anglais |
 | D-009 | 2027-01-01 | Thème clair/sombre par classe `.dark` sur `<html>` + `@custom-variant dark` Tailwind | Standard Tailwind v4, simple à tester | `ThemeService` SSR-safe, script anti-FOUC à ajouter |
 | D-010 | 2027-01-01 | Pages d'auth et dashboard en rendu **Client**, accueil et 404 en **Prerender** | L'auth dépend de `localStorage`, l'accueil doit être rapide/SEO | `app.routes.server.ts` à affiner en Phase 6 |
+| D-011 | 2027-01-01 | Pages provisoires `ComingSoon` pour `/auth/login` et `/auth/register` dans `PublicLayout`, jusqu'à la Phase 3 | Donner des cibles réelles aux CTA sans câbler de pages inexistantes ; build vert | Routes remplacées par `AuthLayout` + `Login`/`Register` en Phase 3 ; `app.routes.server.ts` affiné à ce moment-là |
+| D-012 | 2027-01-01 | **Commentaires bilingues FR/EN** sur chaque ligne de code (TS, HTML, CSS, JSON) | Exigence pédagogique explicite : comprendre chaque fichier ligne par ligne | Convention appliquée dès la Phase 1 et à toutes les phases suivantes ; voir doc 14 §2 |
 
 ---
 
@@ -69,6 +71,8 @@ Détail des phases : [11 — Parcours d'apprentissage](./11-parcours-apprentissa
 - `tsconfig.json` n'active pas explicitement `strict` : à vérifier et activer en Phase 0/1.
 - Aucun fichier de feature n'existe : tout est à créer selon l'architecture cible.
 
+**Mise à jour (Phase 1)** : placeholder supprimé, `app.spec.ts` réécrit, `strict` + `strictTemplates` activés, routes et layouts branchés.
+
 **Prochaine action (Phase 1)**
 1. Lire les docs 03, 04, 05, 06 et 10.
 2. Nettoyer le placeholder (`app.html`, `app.css`, `app.spec.ts`).
@@ -77,6 +81,43 @@ Détail des phases : [11 — Parcours d'apprentissage](./11-parcours-apprentissa
 5. Brancher `app.routes.ts` et vérifier `npm start`.
 
 **Blocages** : aucun.
+
+---
+
+### 2027-01-01 — Phase 1 : fondations, design system et landing page
+
+**Phase** : 1 — Fondations
+**Objectif du jour** : livrer la première version visible d'Atelier Angular — tokens, composants UI de base, layout public, landing page prérendue et routage lazy.
+
+**Fait**
+- TypeScript strict (`strict`, `strictTemplates`), placeholder Angular supprimé, `index.html` en français avec SEO, Open Graph et script anti-FOUC.
+- Tokens Tailwind v4 dans `src/styles.css` : thème clair/sombre, palette `brand-*`, rayons, ombre, tokens sémantiques complétés (`--border-strong`, `--primary*`, `--danger*`) avec contrastes AA vérifiés.
+- Composants `Spinner` et `Button` accessibles, avec tests Vitest (variantes, tailles, `loading`, `aria-busy`, spinner décoratif).
+- `PublicLayout` : lien d'évitement, header collant, navigation mobile accessible (Échap + retour du focus), `<router-outlet />`, footer 4 colonnes.
+- `Home` : hero, aperçu dashboard décoratif en CSS, bandeau de confiance, 6 fonctionnalités, 3 étapes, parcours en 8 phases, FAQ native, CTA final avec compte de démo.
+- Page provisoire `ComingSoon` pour `/auth/login` et `/auth/register`, routes lazy avec `withComponentInputBinding()` et `withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })`.
+- 22 tests Vitest verts ; build de production OK : 305,68 kB initiaux / 80,06 kB transférés, 3 routes prérendues (`/`, `/auth/login`, `/auth/register`).
+- Vérification headless Chrome à 375 px et 1440 px, en clair et en sombre : aucun débordement horizontal, thème sombre appliqué avant le premier rendu, menu mobile fonctionnel, navigation CTA/ancres sans erreur console.
+- Commentaires bilingues FR/EN ajoutés sur chaque ligne de code.
+
+**Décisions** : D-011 (pages provisoires `ComingSoon`), D-012 (commentaires bilingues FR/EN sur chaque ligne).
+
+**Compris**
+- Les tokens sémantiques exposés via `@theme inline` permettent d'écrire `bg-surface`, `text-text-muted`, etc. et de basculer tout le thème en ajoutant `.dark` sur `<html>`.
+- `withComponentInputBinding()` relie `data`, `params` et query params aux `input()` : `ComingSoon` reçoit `pageTitle` et `phase` sans injecter `ActivatedRoute`.
+- `withInMemoryScrolling` remonte en haut à chaque navigation et gère le défilement vers les ancres (`#parcours`).
+- `ChangeDetectionStrategy.OnPush` est écrit explicitement sur chaque composant pour la lisibilité, même si la doc 14 indique qu'OnPush est le défaut en v22.
+
+**Bloqué / à revoir**
+- Les commentaires HTML bilingues restent présents dans le HTML prérendu (`index.html` ≈ 73 ko non compressé) : acceptable en Phase 1, à optimiser en Phase 6 si nécessaire.
+- `app.routes.server.ts` reste en wildcard `Prerender` : à affiner quand les vraies pages d'authentification arriveront en Phase 3.
+
+**Prochaine action (Phase 2)**
+1. Lire les docs 04, 05, 06 et 14.
+2. Créer `AuthLayout`, `DashboardLayout` (coquille) et la page `NotFound` avec la route wildcard `'**'`.
+3. Construire l'UI kit (`card`, `alert`, `badge`, `avatar` + `InitialsPipe`, `input-field`, `progress-bar`…) avec un commit par composant.
+
+**Journal détaillé** : [journal/2027-01-01-phase-1-fondations.md](./journal/2027-01-01-phase-1-fondations.md).
 
 ---
 
