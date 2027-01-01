@@ -1,0 +1,29 @@
+<!-- FR : Conteneur global du champ de formulaire. | EN: Global container of the form field. -->
+<div>
+  <!-- FR : Libellé toujours visible, relié à l'input par son attribut for. | EN: Always visible label, linked to the input through its for attribute. -->
+  <label [for]="id()" class="mb-1.5 block text-sm font-medium text-text-strong">{{ label() }}@if (required()) {<span class="text-red-700 dark:text-red-300" aria-hidden="true"> *</span>}</label>
+  <!-- FR : Boîte du champ avec bordure, anneau de focus et slots d'icônes. | EN: Field box with border, focus ring and icon slots. -->
+  <div [class]="wrapperClasses()">
+    <!-- FR : Slot d'icône ou de préfixe à gauche de l'input. | EN: Icon or prefix slot on the left of the input. -->
+    <ng-content select="[fieldPrefix]" />
+    <!-- FR : Input natif relié au label, décrit par l'aide et l'erreur, sans bordure propre. | EN: Native input linked to the label, described by hint and error, without its own border. -->
+    <input [id]="id()" [type]="type()" [value]="value()" [attr.placeholder]="placeholder() || null" [attr.autocomplete]="autocomplete() || null" [attr.aria-describedby]="describedBy()" [attr.aria-invalid]="error() ? 'true' : null" [required]="required()" [disabled]="disabled()" [readOnly]="readOnly()" class="h-11 w-full min-w-0 bg-transparent text-sm text-text-strong placeholder:text-text-muted focus:outline-none disabled:cursor-not-allowed" (input)="onInput($event)" />
+    <!-- FR : Slot d'action à droite de l'input (bouton œil du mot de passe par exemple). | EN: Action slot on the right of the input (password eye button for example). -->
+    <ng-content select="[fieldAction]" />
+  </div>
+  <!-- FR : Texte d'aide affiché uniquement quand l'appelant en fournit un. | EN: Helper text displayed only when provided by the caller. -->
+  @if (hint()) {
+    <!-- FR : Paragraphe d'aide référencé par aria-describedby. | EN: Helper paragraph referenced by aria-describedby. -->
+    <p [id]="hintId()" class="mt-1.5 text-xs text-text-muted">{{ hint() }}</p>
+  }
+  <!-- FR : Message d'erreur affiché uniquement quand l'appelant en fournit un. | EN: Error message displayed only when provided by the caller. -->
+  @if (error()) {
+    <!-- FR : Message d'erreur avec icône décorative et rôle alert pour une annonce immédiate. | EN: Error message with decorative icon and alert role for immediate announcement. -->
+    <p [id]="errorId()" role="alert" class="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-red-700 dark:text-red-300">
+      <!-- FR : Icône décorative d'erreur (cercle avec point d'exclamation). | EN: Decorative error icon (circle with exclamation mark). -->
+      <svg class="mt-px size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4M12 16h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" /></svg>
+      <!-- FR : Texte du message d'erreur fourni par l'appelant. | EN: Error message text provided by the caller. -->
+      <span>{{ error() }}</span>
+    </p>
+  }
+</div>

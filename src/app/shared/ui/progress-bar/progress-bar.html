@@ -1,0 +1,17 @@
+<!-- FR : Conteneur de la barre : libellé, valeur et piste de progression. | EN: Bar container: label, value and progress track. -->
+<div>
+  <!-- FR : Ligne supérieure avec le libellé à gauche et le pourcentage à droite. | EN: Top row with the label on the left and the percentage on the right. -->
+  <div class="mb-1.5 flex items-baseline justify-between gap-2">
+    <!-- FR : Libellé textuel décrivant l'objectif de la progression. | EN: Textual label describing the progress goal. -->
+    <span class="text-sm font-medium text-text-strong">{{ label() }}</span>
+    <!-- FR : Pourcentage affiché uniquement si showValue est actif ; masqué aux lecteurs d'écran car déjà porté par aria-valuetext. | EN: Percentage displayed only when showValue is enabled; hidden from screen readers as aria-valuetext already carries it. -->
+    @if (showValue()) {
+      <span class="text-xs font-medium text-text-muted" aria-hidden="true">{{ roundedPercent() }} %</span>
+    }
+  </div>
+  <!-- FR : Piste de progression avec le rôle ARIA progressbar et ses valeurs bornées. | EN: Progress track with the ARIA progressbar role and its bounded values. -->
+  <div class="h-2 w-full overflow-hidden rounded-full bg-surface-muted" role="progressbar" [attr.aria-label]="label()" aria-valuemin="0" [attr.aria-valuemax]="max()" [attr.aria-valuenow]="clampedValue()" [attr.aria-valuetext]="valueText()">
+    <!-- FR : Barre interne colorée dont la largeur suit le pourcentage calculé. | EN: Colored inner bar whose width follows the computed percentage. -->
+    <div class="h-full rounded-full bg-linear-to-r from-brand-500 to-brand-400 transition-[width] duration-300 motion-reduce:transition-none" [style.width.%]="percent()"></div>
+  </div>
+</div>
