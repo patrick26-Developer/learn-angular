@@ -45,6 +45,106 @@ export const routes: Routes = [
         // FR : Données statiques liées aux inputs via withComponentInputBinding. | EN: Static data bound to inputs via withComponentInputBinding.
         data: { pageTitle: 'Créer un compte', phase: 'Phase 3' },
       },
+      // FR : Galerie publique du design system, accessible depuis le footer. | EN: Public design system gallery, reachable from the footer.
+      {
+        // FR : URL de la galerie des composants. | EN: Component gallery URL.
+        path: 'design-system',
+        // FR : Titre de l'onglet pour la galerie. | EN: Browser tab title for the gallery.
+        title: 'Design system — Atelier Angular',
+        // FR : Charge la galerie à la demande. | EN: Loads the gallery on demand.
+        loadComponent: () =>
+          import('./features/design-system/design-system').then((m) => m.DesignSystem),
+      },
     ],
+  },
+  // FR : Aperçu temporaire de AuthLayout (Phase 2), à retirer quand les pages d'authentification arriveront en Phase 3. | EN: Temporary AuthLayout preview (Phase 2), to remove when authentication pages arrive in Phase 3.
+  {
+    // FR : URL de prévisualisation du layout d'authentification. | EN: Authentication layout preview URL.
+    path: 'design-system/preview/auth',
+    // FR : Titre de l'onglet pour l'aperçu. | EN: Browser tab title for the preview.
+    title: 'Aperçu AuthLayout — Atelier Angular',
+    // FR : Charge AuthLayout comme coquille de l'aperçu. | EN: Loads AuthLayout as the preview shell.
+    loadComponent: () =>
+      import('./shared/layout/auth-layout/auth-layout').then((m) => m.AuthLayout),
+    // FR : Enfant provisoire rendu dans le router-outlet du layout. | EN: Temporary child rendered inside the layout router outlet.
+    children: [
+      // FR : Chemin vide pour afficher l'enfant à l'URL exacte de l'aperçu. | EN: Empty path to display the child at the exact preview URL.
+      {
+        // FR : Chemin vide de l'enfant. | EN: Empty child path.
+        path: '',
+        // FR : Charge la page provisoire. | EN: Loads the temporary page.
+        loadComponent: () =>
+          import('./features/coming-soon/coming-soon').then((m) => m.ComingSoon),
+        // FR : Données statiques affichées dans la zone formulaire. | EN: Static data displayed inside the form area.
+        data: { pageTitle: 'Aperçu AuthLayout', phase: 'Phase 3' },
+      },
+    ],
+  },
+  // FR : Aperçu temporaire de DashboardLayout (Phase 2), à retirer quand le tableau de bord arrivera en Phase 3. | EN: Temporary DashboardLayout preview (Phase 2), to remove when the dashboard arrives in Phase 3.
+  {
+    // FR : URL de prévisualisation du layout du tableau de bord. | EN: Dashboard layout preview URL.
+    path: 'design-system/preview/dashboard',
+    // FR : Titre de l'onglet pour l'aperçu. | EN: Browser tab title for the preview.
+    title: 'Aperçu DashboardLayout — Atelier Angular',
+    // FR : Charge DashboardLayout comme coquille de l'aperçu. | EN: Loads DashboardLayout as the preview shell.
+    loadComponent: () =>
+      import('./shared/layout/dashboard-layout/dashboard-layout').then((m) => m.DashboardLayout),
+    // FR : Enfants provisoires correspondant aux trois destinations de la navigation. | EN: Temporary children matching the three navigation destinations.
+    children: [
+      // FR : Redirection de l'URL d'aperçu vers la vue d'ensemble. | EN: Redirects the preview URL to the overview.
+      {
+        // FR : Chemin vide de l'aperçu. | EN: Empty preview path.
+        path: '',
+        // FR : Correspondance complète requise pour une redirection vide. | EN: Full match required for an empty redirect.
+        pathMatch: 'full',
+        // FR : Redirige vers l'enfant overview. | EN: Redirects to the overview child.
+        redirectTo: 'overview',
+      },
+      // FR : Aperçu de la destination Vue d'ensemble. | EN: Preview of the Overview destination.
+      {
+        // FR : Chemin relatif overview. | EN: Relative overview path.
+        path: 'overview',
+        // FR : Titre de l'onglet pour cet aperçu. | EN: Browser tab title for this preview.
+        title: 'Vue d’ensemble — Aperçu — Atelier Angular',
+        // FR : Charge la page provisoire. | EN: Loads the temporary page.
+        loadComponent: () =>
+          import('./features/coming-soon/coming-soon').then((m) => m.ComingSoon),
+        // FR : Données statiques de l'aperçu. | EN: Static preview data.
+        data: { pageTitle: 'Vue d’ensemble', phase: 'Phase 3' },
+      },
+      // FR : Aperçu de la destination Profil. | EN: Preview of the Profile destination.
+      {
+        // FR : Chemin relatif profile. | EN: Relative profile path.
+        path: 'profile',
+        // FR : Titre de l'onglet pour cet aperçu. | EN: Browser tab title for this preview.
+        title: 'Profil — Aperçu — Atelier Angular',
+        // FR : Charge la page provisoire. | EN: Loads the temporary page.
+        loadComponent: () =>
+          import('./features/coming-soon/coming-soon').then((m) => m.ComingSoon),
+        // FR : Données statiques de l'aperçu. | EN: Static preview data.
+        data: { pageTitle: 'Profil', phase: 'Phase 3' },
+      },
+      // FR : Aperçu de la destination Paramètres. | EN: Preview of the Settings destination.
+      {
+        // FR : Chemin relatif settings. | EN: Relative settings path.
+        path: 'settings',
+        // FR : Titre de l'onglet pour cet aperçu. | EN: Browser tab title for this preview.
+        title: 'Paramètres — Aperçu — Atelier Angular',
+        // FR : Charge la page provisoire. | EN: Loads the temporary page.
+        loadComponent: () =>
+          import('./features/coming-soon/coming-soon').then((m) => m.ComingSoon),
+        // FR : Données statiques de l'aperçu. | EN: Static preview data.
+        data: { pageTitle: 'Paramètres', phase: 'Phase 3' },
+      },
+    ],
+  },
+  // FR : Route wildcard 404, toujours placée en dernier pour capturer toute URL inconnue. | EN: 404 wildcard route, always placed last to catch any unknown URL.
+  {
+    // FR : Double étoile : correspond à toute URL non reconnue. | EN: Double star: matches any unrecognized URL.
+    path: '**',
+    // FR : Titre de l'onglet pour la page introuvable. | EN: Browser tab title for the not found page.
+    title: 'Page introuvable — Atelier Angular',
+    // FR : Charge la page 404 autonome à la demande. | EN: Loads the standalone 404 page on demand.
+    loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
   },
 ];

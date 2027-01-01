@@ -22,15 +22,17 @@
 | Vendredi | Revue de semaine : `npm test`, `npm run build`, démo manuelle, mise à jour du tableau de bord du journal, **1 auto-quiz** (section 5) | Ancrage et qualité |
 | Toutes les 2 semaines | Relire le guide de la phase précédente et réexpliquer un concept à voix haute | Répétition espacée |
 
-### 1.2 Ce qui existe déjà (Phases 0 et 1 initiale)
+### 1.2 Ce qui existe déjà (Phases 0 à 2)
 
 | Élément | État |
 | --- | --- |
 | Scaffold Angular 22.3.2 + Tailwind 4 + SSR + Vitest | ✅ Généré par la CLI |
-| Documentation `docs/` (15 guides + journal + modèles) | ✅ Rédigée (Phase 0) |
+| Documentation `docs/` (15 guides + journal + modèles + guides Phase 2) | ✅ Rédigée (Phase 0, enrichie en Phase 2) |
 | `LICENSE` MIT, `README.md`, `CONTRIBUTING.md` | ✅ Rédigés |
 | Dépôt GitHub public `patrick26-Developer/learn-angular` | ✅ Prêt / publié |
-| Application (pages, composants, auth, dashboard) | ⏳ À construire à partir de la Phase 1 |
+| Application | ✅ Phases 1–2 : landing publique prérendue, `PublicLayout`, UI kit, `AuthLayout`, `DashboardLayout`, page 404, galerie `/design-system` |
+| Auth métier et dashboard connecté | ⏳ À construire à partir de la Phase 3 |
+| Tests et build | ✅ 23 fichiers / 83 tests Vitest verts, build de production avec 8 routes pré-rendues |
 
 ---
 
@@ -40,7 +42,7 @@
 | --- | --- | --- | --- | --- |
 | **0** | Cadrage, documentation, dépôt | ✅ terminée | `docs/`, licence MIT, dépôt GitHub | Tous (survol) |
 | **1** | Fondations | ~1 semaine | Accueil stylé + premier composant UI + routing de base | 02, 03, 04, 05, 06, 10 |
-| **2** | Routing avancé, layouts & UI kit | ~1–2 semaines | Layouts public/auth/dashboard, UI kit, 404, page design system (bonus) | 04, 05, 06, 14 |
+| **2** | Routing avancé, layouts & UI kit | ~1–2 semaines | ✅ terminée — layouts public/auth/dashboard, UI kit, 404 SSR, page design system | 04, 05, 06, 14 |
 | **3** | Écrans d'authentification | ~2 semaines | 5 écrans d'auth avec Signal Forms et validations | 07, 06 |
 | **4** | Services, mock API & guards | ~2 semaines | Parcours d'auth complet simulé + routes protégées | 07, 08, 04 |
 | **5** | Dashboard connecté | ~2 semaines | Overview, Profil, Paramètres, thème, toasts, données mock | 06, 08, 10 |
@@ -102,7 +104,7 @@
 
 ---
 
-### Phase 2 — Routing avancé, layouts & UI kit
+### Phase 2 — Routing avancé, layouts & UI kit ✅
 
 **Objectif** : poser toute la structure de navigation et les composants réutilisables avant les pages métier.
 
@@ -110,15 +112,17 @@
 
 **Tâches**
 
-- [ ] **`AuthLayout`** : split-screen responsive, panneau marque (desktop), zone formulaire (`max-w-md`), `<router-outlet />`, lien retour accueil. Un seul `<h1>` viendra des pages enfants.
-- [ ] **`DashboardLayout`** (coquille) : sidebar desktop + topbar, drawer mobile accessible (ouverture/fermeture, Échap, focus, `aria-expanded`), `<router-outlet />`, zone utilisateur (données statiques de démo pour l'instant), lien d'évitement.
-- [ ] **Créer les fichiers de routes** `features/auth/auth.routes.ts` et `features/dashboard/dashboard.routes.ts` (tableaux vides ou redirections seules pour l'instant). Ne pas câbler de pages inexistantes : le build doit rester vert.
-- [ ] **`NotFound`** : page 404 soignée + route wildcard `'**'` en dernier dans `app.routes.ts`, avec `title`.
-- [ ] **UI kit** (dans `shared/ui/`) : `card`, `alert` (4 variantes, `role`), `badge`, `avatar` (+ `InitialsPipe`), `input-field` (pour l'instant input stylé simple ou `FormValueControl` — voir Phase 3), `password-input`, `spinner`, `skeleton`, `empty-state`, `stat-card`. Chaque composant : API typée, états, a11y, test de création.
-- [ ] **Page bonus `/design-system`** (optionnelle mais très utile) : galerie des composants et de leurs états, accessible depuis le footer (ou non listée). À ranger par exemple dans `features/design-system/`. Si vous la faites, ajoutez sa route et son mode de rendu serveur.
-- [ ] **Barre de progrès** `ProgressBar` (accessible : `role="progressbar"`, `aria-valuenow`, `min`, `max`, libellé).
-- [ ] **Mettre à jour `app.routes.ts`** : route `''` (PublicLayout + Home), route `not-found`/`**`. Les blocs `auth` et `dashboard` seront ajoutés quand leurs pages existeront (Phases 3 et 5).
-- [ ] Commits par composant (`feat(ui): add alert`, `feat(layout): add auth layout`…).
+- [x] **`AuthLayout`** : split-screen responsive, panneau marque (desktop), zone formulaire (`max-w-md`), `<router-outlet />`, lien retour accueil. Un seul `<h1>` viendra des pages enfants.
+- [x] **`DashboardLayout`** (coquille) : sidebar desktop + topbar, drawer mobile accessible (ouverture/fermeture, Échap, focus, `aria-expanded`), `<router-outlet />`, zone utilisateur (données statiques de démo pour l'instant), lien d'évitement.
+- [x] **Créer les fichiers de routes** `features/auth/auth.routes.ts` et `features/dashboard/dashboard.routes.ts` (tableaux vides ou redirections seules pour l'instant). Ne pas câbler de pages inexistantes : le build doit rester vert.
+- [x] **`NotFound`** : page 404 soignée + route wildcard `'**'` en dernier dans `app.routes.ts`, avec `title`.
+- [x] **UI kit** (dans `shared/ui/`) : `card`, `alert` (4 variantes, `role`), `badge`, `avatar` (+ `InitialsPipe`), `input-field` (pour l'instant input stylé simple ou `FormValueControl` — voir Phase 3), `password-input`, `spinner`, `skeleton`, `empty-state`, `stat-card`. Chaque composant : API typée, états, a11y, test de création.
+- [x] **Page bonus `/design-system`** (optionnelle mais très utile) : galerie des composants et de leurs états, accessible depuis le footer (ou non listée). À ranger par exemple dans `features/design-system/`. Si vous la faites, ajoutez sa route et son mode de rendu serveur.
+- [x] **Barre de progrès** `ProgressBar` (accessible : `role="progressbar"`, `aria-valuenow`, `min`, `max`, libellé).
+- [x] **Mettre à jour `app.routes.ts`** : route `''` (PublicLayout + Home), route `not-found`/`**`. Les blocs `auth` et `dashboard` seront ajoutés quand leurs pages existeront (Phases 3 et 5).
+- [x] Commits par composant (`feat(ui): add alert`, `feat(layout): add auth layout`…).
+
+> **Note Phase 2** : 10 composants et 1 pipe livrés (61 nouveaux tests, 83 au total), layouts prévisualisables via les routes temporaires `/design-system/preview/auth` et `/design-system/preview/dashboard/**` (D-013), `DashboardLayout` en liens relatifs (D-014). Côté SSR, `app.routes.server.ts` pré-rend 9 entrées explicites et renvoie un vrai 404 via un catch-all `Server` (D-015) ; `allowedHosts` autorise `localhost` et `127.0.0.1` (D-016). `InputField`/`PasswordInput` restent présentationnels avant leur migration Signal Forms (D-017). Récit complet : [guide de la Phase 2](./phase-2/README.md) et [journal détaillé de la Phase 2](./journal/2027-01-01-phase-2-routing-ui-kit.md).
 
 **Exercices**
 
@@ -129,11 +133,11 @@
 
 **Critères de sortie**
 
-- [ ] `/` (accueil) et une URL inconnue (404) fonctionnent avec les bons layouts et titres d'onglet.
-- [ ] `AuthLayout` et `DashboardLayout` s'affichent correctement (on peut les prévisualiser temporairement via des routes de test ou la page `/design-system`, à retirer/remplacer ensuite).
-- [ ] UI kit : chaque composant a un test et un état focus/disabled/erreur documenté.
-- [ ] Navigation clavier du menu mobile et du drawer : OK, focus visible.
-- [ ] `npm test` + `npm run build` verts ; journal à jour.
+- [x] `/` (accueil) et une URL inconnue (404) fonctionnent avec les bons layouts et titres d'onglet.
+- [x] `AuthLayout` et `DashboardLayout` s'affichent correctement (on peut les prévisualiser temporairement via des routes de test ou la page `/design-system`, à retirer/remplacer ensuite).
+- [x] UI kit : chaque composant a un test et un état focus/disabled/erreur documenté.
+- [x] Navigation clavier du menu mobile et du drawer : OK, focus visible.
+- [x] `npm test` + `npm run build` verts ; journal à jour.
 
 ---
 
@@ -357,7 +361,7 @@ Notez-vous de 1 (à découvrir) à 4 (je peux l'expliquer et l'enseigner).
 
 ### 5.3 Prochaine étape
 
-> Ouvrez [docs/JOURNAL.md](./JOURNAL.md), créez votre entrée de session, puis attaquez la **Phase 1 — Fondations** : commencez par la tâche « TypeScript strict » et « Nettoyer le placeholder ». Rien d'autre en parallèle.
+> Les Phases 1 et 2 sont terminées : relisez le [guide de la Phase 2](./phase-2/README.md) et son [journal détaillé](./journal/2027-01-01-phase-2-routing-ui-kit.md), puis ouvrez [docs/JOURNAL.md](./JOURNAL.md), créez votre entrée de session et attaquez la **Phase 3 — Écrans d'authentification (UI + formulaires)**. Commencez par la migration d'`InputField` et `PasswordInput` vers Signal Forms (`FormValueControl<string>` / `[formField]`), puis créez l'écran `Login` dans `AuthLayout`. Rien d'autre en parallèle.
 
 ## 📚 Sources
 

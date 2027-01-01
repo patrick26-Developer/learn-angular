@@ -1,0 +1,29 @@
+<!-- FR : Conteneur de l'alerte avec rôle ARIA adapté à la gravité du message. | EN: Alert container with ARIA role adapted to message severity. -->
+<div [class]="classes()" [attr.role]="role()">
+  <!-- FR : Icône décorative de la variante, masquée aux lecteurs d'écran. | EN: Decorative variant icon, hidden from screen readers. -->
+  <svg class="mt-0.5 size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- FR : Tracé SVG correspondant à la variante courante. | EN: SVG path matching the current variant. -->
+    <path [attr.d]="iconPath()" />
+  </svg>
+  <!-- FR : Zone de texte de l'alerte, extensible à la demande. | EN: Alert text area, grows as needed. -->
+  <div class="min-w-0 flex-1">
+    <!-- FR : Titre optionnel affiché en gras au-dessus du message. | EN: Optional title displayed in bold above the message. -->
+    @if (title()) {
+      <!-- FR : Titre lisible de l'alerte. | EN: Readable alert title. -->
+      <p class="font-semibold">{{ title() }}</p>
+    }
+    <!-- FR : Message projeté par l'appelant, avec une marge si un titre est présent. | EN: Message projected by the caller, with a margin when a title is present. -->
+    <div [class.mt-1]="title()">
+      <!-- FR : Contenu libre de l'alerte. | EN: Free content of the alert. -->
+      <ng-content />
+    </div>
+  </div>
+  <!-- FR : Bouton de fermeture rendu uniquement si l'alerte est fermable. | EN: Close button rendered only when the alert is dismissible. -->
+  @if (dismissible()) {
+    <!-- FR : Bouton natif de fermeture avec libellé accessible explicite. | EN: Native close button with explicit accessible label. -->
+    <button type="button" class="-m-1 inline-flex size-8 shrink-0 items-center justify-center rounded-control transition-colors duration-200 hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current motion-reduce:transition-none dark:hover:bg-white/10" aria-label="Fermer l'alerte" (click)="onDismiss()">
+      <!-- FR : Icône croix décorative du bouton de fermeture. | EN: Decorative cross icon of the close button. -->
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+  }
+</div>

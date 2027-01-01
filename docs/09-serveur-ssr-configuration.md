@@ -15,27 +15,43 @@
 
 Dans Angular, l'hydratation est fournie par `provideClientHydration()` : le HTML pré-rendu ou SSR reste affiché, puis Angular attache les événements et la réactivité sans re-render complet (pas de flash, meilleur LCP/INP).
 
-> 🧠 **À retenir pour ce projet** : l'accueil public (`/`) et la 404 sont **pré-rendus** (rapides, SEO) ; l'authentification et le dashboard dépendent du `localStorage` et de la session → rendus **côté client** (`RenderMode.Client`).
+> 🧠 **À retenir pour ce projet (fin Phase 2)** : les pages statiques connues (accueil `/`, pages provisoires `/auth/login` et `/auth/register`, galerie `/design-system`, aperçus de layouts) sont **pré-rendues** au build. Toute URL inconnue est rendue **côté serveur** (`RenderMode.Server` + `status: 404`) pour afficher `NotFound` avec un vrai statut HTTP 404. **Cible Phase 6** : les vraies pages d'authentification et le dashboard dépendront du `localStorage` et de la session → `RenderMode.Client`.
 
 ---
 
 ## 2. `app.routes.server.ts` : le mode de rendu par route
 
-### 2.1 État actuel du dépôt
+### 2.1 État réel du dépôt (fin Phase 2)
 
 ```ts
-// src/app/app.routes.server.ts — état au 2027-01-01
+// src/app/app.routes.server.ts — état réel en Phase 2 (commentaires retirés)
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
-  {
-    path: '**',
-    renderMode: RenderMode.Prerender,
-  },
+  { path: '', renderMode: RenderMode.Prerender },
+  { path: 'auth/login', renderMode: RenderMode.Prerender },
+  { path: 'auth/register', renderMode: RenderMode.Prerender },
+  { path: 'design-system', renderMode: RenderMode.Prerender },
+  { path: 'design-system/preview/auth', renderMode: RenderMode.Prerender },
+  { path: 'design-system/preview/dashboard', renderMode: RenderMode.Prerender },
+  { path: 'design-system/preview/dashboard/overview', renderMode: RenderMode.Prerender },
+  { path: 'design-system/preview/dashboard/profile', renderMode: RenderMode.Prerender },
+  { path: 'design-system/preview/dashboard/settings', renderMode: RenderMode.Prerender },
+  { path: '**', renderMode: RenderMode.Server, status: 404 },
 ];
 ```
 
-Tout est pré-rendu (le scaffold ne connaît pas encore nos routes). C'est cohérent tant que l'application n'a que des pages statiques.
+| Entrée | Mode | Pourquoi |
+| --- | --- | --- |
+| 8 pages statiques (accueil, `auth/login`, `auth/register`, `design-system`, aperçu auth, 3 aperçus dashboard) | `Prerender` | HTML généré une fois au build (rapide, SEO). `auth/login` et `auth/register` sont encore les pages provisoires `ComingSoon`. |
+| `design-system/preview/dashboard` | `Prerender` | Cette route **redirige** vers `overview` ; elle doit être déclarée explicitement pour être traitée au build et ne pas tomber dans le catch-all 404. Elle ne produit pas de HTML : le build affiche donc `Prerendered 8 static routes.` pour 9 entrées `Prerender`. |
+| `'**'` | `Server` + `status: 404` | Toute URL non pré-rendue est rendue à la demande : Angular exécute le routeur, affiche `NotFound` et renvoie le statut HTTP 404. |
+
+> ⚠️ **Pourquoi pas `'**'` en `Prerender` ?** Angular ignore les routes contenant `*` lors du pré-rendu. Avec une wildcard `Prerender`, `/inconnu` n'a aucun HTML pré-généré et Express répond `Cannot GET /inconnu` au lieu de la page 404 Angular. Le catch-all `Server` règle le problème.
+>
+> ⚠️ **Pourquoi une entrée explicite pour la redirection ?** Si `design-system/preview/dashboard` n'est pas déclarée, elle est attrapée par le catch-all `Server` 404 ; Angular refuse alors le build avec `The '404' status code is not a valid redirect response code. Please use one of the following redirect response codes: 301, 302, 303, 307, 308.`
+>
+> **Tests** : `app.routes.server.spec.ts` (3 tests) verrouille la dernière route `Server` 404, la liste exacte des 9 chemins `Prerender` et l'absence de `status` sur les routes pré-rendues. **Sécurité locale** : le serveur SSR ne répond que si l'hôte est autorisé dans `angular.json` (`security.allowedHosts: ["localhost", "127.0.0.1"]`, voir §5.3).
 
 ### 2.2 Configuration cible (Phase 6)
 
@@ -62,11 +78,11 @@ export const serverRoutes: ServerRoute[] = [
 
 | Mode | Quand le choisir dans notre projet |
 | --- | --- |
-| `Prerender` | Pages publiques sans état utilisateur (`Home`, `NotFound`). |
-| `Server` | Pages dont le HTML dépend de la requête (SEO dynamique, cookies) — pas nécessaire ici, mais à connaître. |
+| `Prerender` | Pages publiques sans état utilisateur (`Home`, `DesignSystem`, pages statiques). |
+| `Server` | Pages dont le HTML dépend de la requête, ou catch-all 404 avec `status: 404` (comportement observé en Phase 2, D-015). |
 | `Client` | Pages qui lisent `localStorage`/session au premier rendu (`/auth/**`, `/dashboard/**`). |
 
-> ⚠️ **Vérification obligatoire au build** : la combinaison `**` en `Prerender` + routes plus spécifiques en `Client` doit être testée (`npm run build`). Si Angular se plaint d'une route dynamique ou pré-rend malgré tout, deux solutions : lister explicitement les routes pré-rendues (`''`, `not-found`…) et mettre `**` en `Server`, ou passer `**` en `Server`. Le comportement exact est à valider sur la version installée — **on ne valide jamais une config SSR sans lancer le build de production**.
+> ⚠️ **Vérification obligatoire au build** : cette cible est à revalider en Phase 3/6 (`npm run build` + `npm run serve:ssr:learn-angular`). La Phase 2 a montré qu'une wildcard `**` en `Prerender` ne rend pas `NotFound` pour une URL inconnue (D-015) : pour conserver un vrai statut HTTP 404, garder le catch-all en `RenderMode.Server` avec `status: 404`. Ne jamais valider une config SSR sans lancer le build de production et tester une URL inconnue.
 
 ### 2.3 Pourquoi pas de SSR pour `/dashboard` ?
 
@@ -202,11 +218,25 @@ Le HTML généré côté serveur et le premier rendu côté navigateur doivent �
 
 ### 4.3 Tester le rendu
 
-1. `npm run build` : vérifie la compilation serveur + navigateur et le pré-rendu (`dist/learn-angular/browser/` contient les fichiers pré-rendus, `dist/learn-angular/server/` le serveur).
-2. `npm run serve:ssr:learn-angular` : ouvrir `http://localhost:4000`, vérifier `/` puis `/auth/login` (mode Client) et une URL inconnue (404).
-3. **Afficher le code source** (`Ctrl+U`) de `/` : le HTML de l'accueil doit être présent si pré-rendu ; pour `/auth/login`, vérifier l'absence de flash/erreur en console.
+1. `npm run build` : vérifie la compilation serveur + navigateur et le pré-rendu. En Phase 2, le build affiche **`Prerendered 8 static routes.`** (`dist/learn-angular/browser/` contient les fichiers pré-rendus, `dist/learn-angular/server/` le serveur).
+2. `npm run serve:ssr:learn-angular` : ouvrir `http://localhost:4000` et vérifier :
+   - `/`, `/design-system`, `/auth/login` et les aperçus `/design-system/preview/auth` et `/design-system/preview/dashboard/overview` répondent **HTTP 200** ;
+   - `/design-system/preview/dashboard` redirige vers `/overview` ;
+   - `/inconnu` et `/foo/bar` répondent **HTTP 404** avec le HTML SSR de `NotFound`.
+3. **Afficher le code source** (`Ctrl+U`) de `/` : le HTML de l'accueil doit être présent (pré-rendu). Pour `/auth/login` et les aperçus, vérifier aussi le HTML et l'absence d'erreur en console.
 4. Console navigateur : aucune erreur d'hydratation ni avertissement Angular.
-5. `npm test` : les specs continuent de passer (Vitest, jsdom).
+5. `npm test -- --watch=false` : 23 fichiers, 83 tests verts en fin de Phase 2 (Vitest, jsdom).
+6. **Attention au serveur de développement** : avec `npm start` (port 4200), une URL inconnue renvoie d'abord la coquille cliente en **HTTP 200**, puis Angular affiche `NotFound` et met le titre à jour. Le vrai statut HTTP 404 ne s'observe que sur le serveur SSR de production (port 4000).
+
+```powershell
+# Vérification rapide du serveur SSR de production (PowerShell)
+npm run build
+npm run serve:ssr:learn-angular   # dans un autre terminal
+curl.exe -s -o NUL -w "accueil: %{http_code}`n" http://localhost:4000/
+curl.exe -s -o NUL -w "galerie: %{http_code}`n" http://localhost:4000/design-system
+curl.exe -s -o NUL -w "login: %{http_code}`n" http://localhost:4000/auth/login
+curl.exe -s -o NUL -w "inconnu: %{http_code}`n" http://localhost:4000/inconnu
+```
 
 ---
 
@@ -271,7 +301,7 @@ Ajouter une dépendance : `npm install <paquet>` (runtime) ou `npm install -D <p
             "styles": ["src/styles.css"],       // CSS global (Tailwind)
             "server": "src/main.server.ts",     // point d'entrée SSR
             "outputMode": "server",             // génère browser/ + server/
-            "security": { "allowedHosts": [] }, // hôtes autorisés en SSR (sécurité Host header)
+            "security": { "allowedHosts": ["localhost", "127.0.0.1"] }, // hôtes autorisés en SSR (D-016)
             "ssr": { "entry": "src/server.ts" } // serveur Express
           },
           "configurations": {
@@ -311,7 +341,7 @@ Points d'attention :
 
 - **Budgets** : `initial` (bundle initial JS+CSS) prévient à 500 kB et échoue à 1 MB ; `anyComponentStyle` limite le CSS d'un composant (Tailwind global n'est pas concerné, mais un composant avec beaucoup de CSS inline le sera). Un dépassement se règle par du lazy loading/`@defer`/nettoyage, pas en augmentant le budget sans réflexion.
 - **`assets`** : tout ce qui est dans `public/` est copié à la racine du site (`/favicon.ico`).
-- **`security.allowedHosts`** : en SSR, Angular vérifie l'en-tête `Host` ; en production derrière un domaine personnalisé ou un proxy, ajouter les hôtes autorisés (ex. `"atelier-angular.example"`) plutôt que de désactiver la protection. À traiter au déploiement (Phase 7).
+- **`security.allowedHosts`** : en SSR, `AngularNodeAppEngine` vérifie l'en-tête `Host`. En Phase 2, la liste vaut `["localhost", "127.0.0.1"]` (D-016) : une liste vide (`[]`) refusait tous les hôtes, y compris `localhost`, avec `HTTP 400 — URL with hostname "localhost" is not allowed.`. En production derrière un domaine personnalisé ou un proxy, ajouter les hôtes autorisés (ex. `"atelier-angular.example"`) plutôt que de désactiver la protection. À traiter au déploiement (Phase 7).
 - **`outputMode: "server"`** : produit `dist/learn-angular/browser/` (statique) et `dist/learn-angular/server/` (Express + rendu).
 
 ### 5.4 `tsconfig.json`, `tsconfig.app.json`, `tsconfig.spec.json`
@@ -330,14 +360,14 @@ Points d'attention :
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
-    // ⚠️ "strict": true n'est PAS présent dans le scaffold : à ajouter en Phase 1
+    "module": "preserve",
+    "strict": true // ajouté en Phase 1 : strictNullChecks, noImplicitAny, etc.
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true
-    // à compléter par "strictTemplates": true en Phase 1 (recommandé)
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true // ajouté en Phase 1 : vérification stricte des templates
   },
   "files": [],
   "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.spec.json" }]
@@ -350,7 +380,7 @@ Points d'attention :
 | `tsconfig.app.json` | `extends: ./tsconfig.json`, `types: ["node"]`, `include: ["src/**/*.ts"]`, `exclude: ["src/**/*.spec.ts"]` | Compile l'application (y compris le serveur `server.ts` qui utilise `node:path`). |
 | `tsconfig.spec.json` | `extends`, `types: ["vitest/globals"]`, `include: ["src/**/*.d.ts", "src/**/*.spec.ts"]` | Compile les tests Vitest (les `describe`/`it`/`expect` sont globaux). |
 
-**Action Phase 1** : ajouter `"strict": true` dans `compilerOptions` et `"strictTemplates": true` dans `angularCompilerOptions`, puis corriger les éventuelles erreurs (le code actuel du scaffold est minimal et simple à corriger). C'est un investissement rentable : `strictNullChecks`, `noImplicitAny`, vérification des templates.
+**État après la Phase 2** : `"strict": true` et `"strictTemplates": true` sont actifs depuis la Phase 1 et le build comme les tests passent avec ces options. C'est un investissement rentable : `strictNullChecks`, `noImplicitAny`, vérification des templates. Les erreurs de type rencontrées en Phase 2 (par exemple `Property 'status' does not exist on type 'ServerRoute'`) ont été résolues par un affinage propre (`'status' in route`), jamais par `any`.
 
 **Alias de chemins (optionnel, plus tard)** : on peut ajouter `"baseUrl": "."` et `"paths": { "@core/*": ["src/app/core/*"], "@shared/*": ["src/app/shared/*"], "@features/*": ["src/app/features/*"] }` dans `tsconfig.json`. À ne faire que si les imports relatifs deviennent pénibles ; les imports relatifs courts restent la norme Angular.
 
@@ -449,7 +479,7 @@ Le choix dépend du mode de rendu final :
 
 - [ ] `npm ci` + `npm run build` passent sur une machine propre.
 - [ ] `npm test -- --watch=false` passe.
-- [ ] `npm run serve:ssr:learn-angular` répond correctement sur `/`, `/auth/login`, `/dashboard` (redirigé), `/inconnu` (404).
+- [ ] `npm run serve:ssr:learn-angular` répond correctement sur `/`, `/design-system` (ou les pages publiques finales), l'entrée d'auth et le dashboard (redirigés), et `/inconnu` (**404**).
 - [ ] `PORT` respecté ; HTTPS terminé par l'hébergeur/proxy.
 - [ ] `security.allowedHosts` configuré pour le domaine de production (ou testé sans).
 - [ ] Variables d'environnement définies côté hébergeur (aucun secret dans le repo).
@@ -469,18 +499,23 @@ Le choix dépend du mode de rendu final :
 | Port 4000 déjà utilisé | Un serveur tourne déjà | Arrêter le processus ou `$env:PORT=4100; npm run serve:ssr:learn-angular`. |
 | Erreur budget au build | Bundle initial > 1 MB | Lazy loading des routes, pas de librairie lourde inutile, `@defer`. |
 | Erreurs TypeScript en cascade après `strict: true` | Propriétés possiblement `null`/`undefined` | Typer les retours, initialiser les signaux, gardes de type (`if (!x) return`). |
-| Le pré-rendu échoue sur `/auth/login` | Route dynamique en `Prerender` | Ajouter la règle `Client` dans `app.routes.server.ts`. |
+| Le pré-rendu échoue sur `/auth/login` | Route dynamique en `Prerender` | Ajouter la règle `Client` dans `app.routes.server.ts` (cible Phase 3/6). |
 | Avertissement hôte bloqué en SSR | En-tête `Host` non autorisé | Ajouter le domaine dans `security.allowedHosts` de `angular.json`. |
+| `HTTP 400 — URL with hostname "localhost" is not allowed.` | `security.allowedHosts` vaut `[]` : le moteur SSR refuse tous les hôtes, même `localhost` | Renseigner `["localhost", "127.0.0.1"]` (D-016) ; ajouter le domaine de production en Phase 7. |
+| `Cannot GET /inconnu` (réponse texte d'Express, pas de page 404 Angular) | Wildcard `'**'` en `RenderMode.Prerender` : Angular ignore les routes `*` au pré-rendu, aucun HTML n'est généré pour `/inconnu` | Passer le catch-all `'**'` en `RenderMode.Server` avec `status: 404` (D-015). |
+| `The '404' status code is not a valid redirect response code. Please use one of the following redirect response codes: 301, 302, 303, 307, 308.` | Une route cliente qui redirige (ex. `design-system/preview/dashboard` → `overview`) n'a pas d'entrée serveur et tombe dans le catch-all `Server` 404 | Déclarer explicitement cette route en `Prerender` dans `app.routes.server.ts`. |
+| `Property 'status' does not exist on type 'ServerRoute'` | `ServerRoute` est une union discriminée : toutes ses variantes n'ont pas `status` | Affiner avant de lire le statut : `route && 'status' in route ? route.status : undefined` (dans un test typé, pas de `any`). |
 
 ---
 
-## 🧪 À faire (Phase 1 puis Phase 6)
+## 🧪 À faire (Phase 2 puis Phase 6)
 
-1. Ouvrez `angular.json` et repérez : le builder, `browser`, `server`, `ssr.entry`, `styles`, les budgets, les configurations `production`/`development`.
+1. Ouvrez `angular.json` et repérez : le builder, `browser`, `server`, `ssr.entry`, `styles`, les budgets, `security.allowedHosts`, les configurations `production`/`development`.
 2. Répondez sans regarder : *que se passe-t-il si on supprime `provideClientHydration()` de `app.config.ts` ?* (Le HTML serveur reste affiché puis Angular re-rend le DOM côté client — moins performant, pas d'hydratation.)
-3. Dessinez le trajet d'une requête `GET /` en production (`server.ts` → static ? → `AngularNodeAppEngine` → `app.routes.server.ts` → `Prerender`/`Server`/`Client`).
+3. Dessinez le trajet d'une requête `GET /` en production (`server.ts` → static ? → `AngularNodeAppEngine` → `app.routes.server.ts` → `Prerender`/`Server`/`Client`), puis celui de `GET /inconnu` (doit finir en `Server` avec `status: 404`).
 4. Listez 3 choses qui ne doivent jamais être faites au rendu initial d'une page pré-rendue.
-5. En Phase 1, ajoutez `"strict": true` et `"strictTemplates": true`, puis lancez `npm run build` pour voir les corrections nécessaires.
+5. Expliquez pourquoi le build affiche `Prerendered 8 static routes.` alors que `app.routes.server.ts` contient 9 entrées `Prerender`.
+6. Lancez le build et le serveur SSR, puis testez `/`, `/design-system`, `/auth/login`, `/inconnu` : comparez les statuts HTTP et le HTML obtenu avec `npm start`.
 
 ## 📚 Sources
 

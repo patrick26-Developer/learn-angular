@@ -1,0 +1,23 @@
+<!-- FR : Conteneur centré avec bordure en pointillés pour signaler un état vide. | EN: Centered container with dashed border to signal an empty state. -->
+<div class="flex flex-col items-center justify-center rounded-card border border-dashed border-border-strong bg-surface-raised px-6 py-10 text-center">
+  <!-- FR : Icône décorative affichée uniquement si un tracé est fourni. | EN: Decorative icon displayed only when a path is provided. -->
+  @if (iconPath()) {
+    <!-- FR : Pastille circulaire contenant l'icône, masquée aux lecteurs d'écran. | EN: Circular badge containing the icon, hidden from screen readers. -->
+    <span class="flex size-12 items-center justify-center rounded-full bg-surface-muted text-text-muted" aria-hidden="true">
+      <!-- FR : Icône SVG décorative de l'état vide. | EN: Decorative SVG icon of the empty state. -->
+      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="iconPath()" /></svg>
+    </span>
+  }
+  <!-- FR : Titre de l'état vide, avec une marge haute seulement si une icône est présente. | EN: Empty state title, with a top margin only when an icon is present. -->
+  <p class="text-base font-semibold text-text-strong" [class.mt-4]="iconPath()">{{ title() }}</p>
+  <!-- FR : Description optionnelle sous le titre. | EN: Optional description under the title. -->
+  @if (description()) {
+    <!-- FR : Phrase explicative limitée en largeur pour rester lisible. | EN: Explanatory sentence constrained in width to stay readable. -->
+    <p class="mt-1 max-w-sm text-sm text-text-body">{{ description() }}</p>
+  }
+  <!-- FR : Zone d'action projetée, masquée avec sa marge si aucune action n'est fournie. | EN: Projected action area, hidden with its margin when no action is provided. -->
+  <div class="mt-5 empty:hidden">
+    <!-- FR : Action optionnelle de l'appelant (bouton ou lien). | EN: Optional caller action (button or link). -->
+    <ng-content />
+  </div>
+</div>

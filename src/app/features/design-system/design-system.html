@@ -1,0 +1,261 @@
+<!-- FR : Conteneur centré de la galerie avec marges responsives. | EN: Centered gallery container with responsive padding. -->
+<div class="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+  <!-- FR : En-tête de la galerie : accroche, titre unique et mode d'emploi. | EN: Gallery header: eyebrow, single heading and instructions. -->
+  <header class="max-w-3xl">
+    <!-- FR : Accroche de section en couleur de marque. | EN: Section eyebrow in brand color. -->
+    <p class="text-sm font-semibold text-brand-700 dark:text-brand-300">Design system</p>
+    <!-- FR : Titre unique de la page, porté par la galerie et non par le layout. | EN: Single page heading, owned by the gallery and not by the layout. -->
+    <h1 class="mt-2 text-balance text-3xl font-semibold tracking-tight text-text-strong sm:text-4xl">Galerie des composants</h1>
+    <!-- FR : Paragraphe expliquant le contenu et le test des thèmes. | EN: Paragraph explaining the content and theme testing. -->
+    <p class="mt-4 text-pretty text-base text-text-body">Tous les composants du kit UI avec leurs variantes, tailles et états. Basculez le thème clair ou sombre de votre système pour vérifier les contrastes, et essayez les démonstrations interactives (alerte fermable, mot de passe, champs).</p>
+  </header>
+  <!-- FR : Sections de la galerie espacées verticalement. | EN: Gallery sections spaced vertically. -->
+  <div class="mt-10 space-y-10">
+    <!-- FR : Section boutons, tailles et indicateurs de chargement. | EN: Buttons, sizes and loading indicators section. -->
+    <section aria-labelledby="ds-boutons">
+      <!-- FR : Carte conteneur de la section boutons. | EN: Card container of the buttons section. -->
+      <app-card>
+        <!-- FR : Titre de section réel (h2) projeté dans l'en-tête de la carte. | EN: Real section heading (h2) projected into the card header. -->
+        <h2 cardTitle id="ds-boutons" class="text-base font-semibold text-text-strong">Boutons et chargement</h2>
+        <!-- FR : Variantes de boutons. | EN: Button variants. -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- FR : Bouton primaire. | EN: Primary button. -->
+          <app-button variant="primary">Primaire</app-button>
+          <!-- FR : Bouton secondaire. | EN: Secondary button. -->
+          <app-button variant="secondary">Secondaire</app-button>
+          <!-- FR : Bouton discret. | EN: Ghost button. -->
+          <app-button variant="ghost">Discret</app-button>
+          <!-- FR : Bouton dangereux. | EN: Danger button. -->
+          <app-button variant="danger">Danger</app-button>
+        </div>
+        <!-- FR : Tailles de boutons. | EN: Button sizes. -->
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <!-- FR : Petit bouton. | EN: Small button. -->
+          <app-button variant="primary" size="sm">Petit</app-button>
+          <!-- FR : Bouton moyen. | EN: Medium button. -->
+          <app-button variant="primary" size="md">Moyen</app-button>
+          <!-- FR : Grand bouton. | EN: Large button. -->
+          <app-button variant="primary" size="lg">Grand</app-button>
+        </div>
+        <!-- FR : États chargement, désactivé et pleine largeur. | EN: Loading, disabled and full-width states. -->
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <!-- FR : Bouton en cours de chargement avec spinner décoratif. | EN: Loading button with decorative spinner. -->
+          <app-button variant="secondary" [loading]="true">Chargement…</app-button>
+          <!-- FR : Bouton désactivé. | EN: Disabled button. -->
+          <app-button variant="primary" [disabled]="true">Désactivé</app-button>
+          <!-- FR : Bouton pleine largeur. | EN: Full-width button. -->
+          <app-button variant="secondary" [fullWidth]="true">Pleine largeur</app-button>
+        </div>
+        <!-- FR : Spinners dans les trois tailles disponibles. | EN: Spinners in the three available sizes. -->
+        <div class="mt-6 flex flex-wrap items-center gap-5 text-text-strong">
+          <!-- FR : Petit spinner. | EN: Small spinner. -->
+          <app-spinner size="sm" />
+          <!-- FR : Spinner moyen. | EN: Medium spinner. -->
+          <app-spinner size="md" />
+          <!-- FR : Grand spinner. | EN: Large spinner. -->
+          <app-spinner size="lg" />
+        </div>
+      </app-card>
+    </section>
+    <!-- FR : Section alertes avec les quatre variantes et la démonstration fermable. | EN: Alerts section with the four variants and the dismissible demo. -->
+    <section aria-labelledby="ds-alertes">
+      <!-- FR : Carte conteneur de la section alertes. | EN: Card container of the alerts section. -->
+      <app-card>
+        <!-- FR : Titre de section réel (h2). | EN: Real section heading (h2). -->
+        <h2 cardTitle id="ds-alertes" class="text-base font-semibold text-text-strong">Alertes</h2>
+        <!-- FR : Les quatre variantes sémantiques sont empilées. | EN: The four semantic variants are stacked. -->
+        <div class="space-y-4">
+          <!-- FR : Alerte d'information. | EN: Information alert. -->
+          <app-alert variant="info" title="Information">Le projet utilise des données de démonstration stockées dans votre navigateur.</app-alert>
+          <!-- FR : Alerte de succès. | EN: Success alert. -->
+          <app-alert variant="success" title="Succès">Votre progression a bien été enregistrée.</app-alert>
+          <!-- FR : Alerte d'avertissement. | EN: Warning alert. -->
+          <app-alert variant="warning" title="Attention">Le code de vérification expire dans 30 secondes.</app-alert>
+          <!-- FR : Alerte d'erreur. | EN: Error alert. -->
+          <app-alert variant="error" title="Erreur">Adresse e-mail ou mot de passe incorrect.</app-alert>
+          <!-- FR : Alerte fermable affichée tant que l'utilisateur ne l'a pas fermée. | EN: Dismissible alert shown until the user closes it. -->
+          @if (alertVisible()) {
+            <!-- FR : Alerte interactive dont la fermeture émet l'événement dismissed. | EN: Interactive alert whose closing emits the dismissed event. -->
+            <app-alert variant="info" title="Alerte fermable" [dismissible]="true" (dismissed)="hideAlert()">Cliquez sur la croix pour fermer cette alerte de démonstration.</app-alert>
+          } @else {
+            <!-- FR : Bouton permettant de réafficher l'alerte fermée. | EN: Button allowing to show the dismissed alert again. -->
+            <app-button variant="secondary" size="sm" (click)="showAlert()">Réafficher l'alerte fermable</app-button>
+          }
+        </div>
+      </app-card>
+    </section>
+    <!-- FR : Section badges et avatars. | EN: Badges and avatars section. -->
+    <section aria-labelledby="ds-identite">
+      <!-- FR : Carte conteneur de la section badges et avatars. | EN: Card container of the badges and avatars section. -->
+      <app-card>
+        <!-- FR : Titre de section réel (h2). | EN: Real section heading (h2). -->
+        <h2 cardTitle id="ds-identite" class="text-base font-semibold text-text-strong">Badges et avatars</h2>
+        <!-- FR : Grille à deux colonnes sur grand écran. | EN: Two-column grid on large screens. -->
+        <div class="grid gap-8 lg:grid-cols-2">
+          <!-- FR : Bloc des badges. | EN: Badges block. -->
+          <div>
+            <!-- FR : Sous-titre des badges. | EN: Badges subheading. -->
+            <h3 class="text-sm font-semibold text-text-strong">Badges</h3>
+            <!-- FR : Variantes de badges avec et sans point décoratif. | EN: Badge variants with and without decorative dot. -->
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <!-- FR : Badge neutre. | EN: Neutral badge. -->
+              <app-badge variant="neutral">Brouillon</app-badge>
+              <!-- FR : Badge de succès avec point. | EN: Success badge with dot. -->
+              <app-badge variant="success" [dot]="true">Terminé</app-badge>
+              <!-- FR : Badge d'avertissement avec point. | EN: Warning badge with dot. -->
+              <app-badge variant="warning" [dot]="true">En attente</app-badge>
+              <!-- FR : Badge de danger avec point. | EN: Danger badge with dot. -->
+              <app-badge variant="danger" [dot]="true">Erreur</app-badge>
+              <!-- FR : Badge de marque. | EN: Brand badge. -->
+              <app-badge variant="brand">Nouveau</app-badge>
+            </div>
+          </div>
+          <!-- FR : Bloc des avatars. | EN: Avatars block. -->
+          <div>
+            <!-- FR : Sous-titre des avatars. | EN: Avatars subheading. -->
+            <h3 class="text-sm font-semibold text-text-strong">Avatars et pipe initials</h3>
+            <!-- FR : Avatars dans les trois tailles et repli sur point d'interrogation. | EN: Avatars in the three sizes and question mark fallback. -->
+            <div class="mt-3 flex flex-wrap items-center gap-4">
+              <!-- FR : Petit avatar avec initiales CM. | EN: Small avatar with CM initials. -->
+              <app-avatar name="Camille Martin" size="sm" />
+              <!-- FR : Avatar moyen avec initiales CM. | EN: Medium avatar with CM initials. -->
+              <app-avatar name="Camille Martin" size="md" />
+              <!-- FR : Grand avatar avec initiales CM. | EN: Large avatar with CM initials. -->
+              <app-avatar name="Camille Martin" size="lg" />
+              <!-- FR : Avatar d'un prénom seul donnant une initiale. | EN: Single first name avatar giving one initial. -->
+              <app-avatar name="Yanis" size="md" />
+              <!-- FR : Avatar décoratif sans nom affichant le repli. | EN: Decorative nameless avatar showing the fallback. -->
+              <app-avatar name="" size="md" [decorative]="true" />
+            </div>
+          </div>
+        </div>
+      </app-card>
+    </section>
+    <!-- FR : Section cartes statistiques et barres de progression. | EN: Statistic cards and progress bars section. -->
+    <section aria-labelledby="ds-donnees">
+      <!-- FR : Carte conteneur de la section données. | EN: Card container of the data section. -->
+      <app-card>
+        <!-- FR : Titre de section réel (h2). | EN: Real section heading (h2). -->
+        <h2 cardTitle id="ds-donnees" class="text-base font-semibold text-text-strong">Statistiques et progression</h2>
+        <!-- FR : Grille de quatre cartes statistiques sur grand écran. | EN: Grid of four statistic cards on large screens. -->
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <!-- FR : Statistique des modules terminés. | EN: Completed modules statistic. -->
+          <app-stat-card label="Modules terminés" value="3 / 8" detail="Parcours en cours" [iconPath]="modulesIconPath" />
+          <!-- FR : Statistique des leçons terminées. | EN: Completed lessons statistic. -->
+          <app-stat-card label="Leçons terminées" value="24" detail="+4 cette semaine" [iconPath]="lessonsIconPath" />
+          <!-- FR : Statistique du temps d'apprentissage. | EN: Learning time statistic. -->
+          <app-stat-card label="Minutes d'apprentissage" value="320" detail="7 derniers jours" [iconPath]="minutesIconPath" />
+          <!-- FR : Statistique de la série en cours. | EN: Current streak statistic. -->
+          <app-stat-card label="Série actuelle" value="5 jours" detail="Record : 9 jours" [iconPath]="streakIconPath" />
+        </div>
+        <!-- FR : Exemples de barres de progression avec différentes valeurs et options. | EN: Progress bar examples with different values and options. -->
+        <div class="mt-8 grid gap-6 lg:grid-cols-2">
+          <!-- FR : Progression globale sur 100. | EN: Overall progress out of 100. -->
+          <app-progress-bar label="Progression globale" [value]="65" />
+          <!-- FR : Progression d'un module sur un maximum personnalisé. | EN: Module progress on a custom maximum. -->
+          <app-progress-bar label="Module en cours" [value]="3" [max]="8" />
+          <!-- FR : Objectif entièrement atteint. | EN: Fully reached goal. -->
+          <app-progress-bar label="Objectif hebdomadaire atteint" [value]="5" [max]="5" />
+          <!-- FR : Barre sans pourcentage visible à droite du libellé. | EN: Bar without visible percentage on the right of the label. -->
+          <app-progress-bar label="Sans pourcentage affiché" [value]="40" [showValue]="false" />
+        </div>
+      </app-card>
+    </section>
+    <!-- FR : Section champs de formulaire avec états et démonstration mot de passe. | EN: Form fields section with states and password demo. -->
+    <section aria-labelledby="ds-formulaires">
+      <!-- FR : Carte conteneur de la section formulaires. | EN: Card container of the forms section. -->
+      <app-card>
+        <!-- FR : Titre de section réel (h2). | EN: Real section heading (h2). -->
+        <h2 cardTitle id="ds-formulaires" class="text-base font-semibold text-text-strong">Champs de formulaire</h2>
+        <!-- FR : Grille à deux colonnes sur grand écran. | EN: Two-column grid on large screens. -->
+        <div class="grid gap-6 lg:grid-cols-2">
+          <!-- FR : Champ e-mail interactif avec aide et saisie liée à un signal. | EN: Interactive email field with hint and input bound to a signal. -->
+          <app-input-field id="ds-email" label="Adresse e-mail" type="email" autocomplete="email" placeholder="vous@exemple.fr" hint="Nous ne partageons jamais votre adresse." [(value)]="demoEmail" />
+          <!-- FR : Champ en erreur avec message et attributs ARIA associés. | EN: Field in error with message and linked ARIA attributes. -->
+          <app-input-field id="ds-email-error" label="Adresse e-mail (état erreur)" type="email" autocomplete="email" error="Saisissez une adresse e-mail valide." [value]="'pas-un-email'" />
+          <!-- FR : Champ désactivé non modifiable. | EN: Disabled read-only field. -->
+          <app-input-field id="ds-disabled" label="Champ désactivé" hint="Ce champ ne peut pas être modifié." [disabled]="true" [value]="'Camille Martin'" />
+          <!-- FR : Champ obligatoire marqué par un astérisque décoratif. | EN: Required field marked with a decorative asterisk. -->
+          <app-input-field id="ds-name" label="Nom complet" autocomplete="name" [required]="true" hint="Obligatoire pour créer votre compte." />
+          <!-- FR : Champ mot de passe interactif avec bouton œil afficher/masquer. | EN: Interactive password field with show/hide eye button. -->
+          <app-password-input id="ds-password" label="Mot de passe de démonstration" autocomplete="new-password" hint="Utilisez le bouton œil pour vérifier la saisie." [(value)]="demoPassword" />
+          <!-- FR : Champ mot de passe en erreur pour montrer la propagation de l'état. | EN: Password field in error to show state propagation. -->
+          <app-password-input id="ds-password-error" label="Mot de passe (état erreur)" autocomplete="new-password" error="Le mot de passe doit contenir au moins 8 caractères." />
+        </div>
+      </app-card>
+    </section>
+    <!-- FR : Section squelettes de chargement et état vide. | EN: Loading skeletons and empty state section. -->
+    <section aria-labelledby="ds-etats">
+      <!-- FR : Carte conteneur de la section états. | EN: Card container of the states section. -->
+      <app-card>
+        <!-- FR : Titre de section réel (h2). | EN: Real section heading (h2). -->
+        <h2 cardTitle id="ds-etats" class="text-base font-semibold text-text-strong">Chargement et états vides</h2>
+        <!-- FR : Grille de démonstration des squelettes sur deux colonnes. | EN: Two-column skeleton demo grid. -->
+        <div class="grid gap-6 lg:grid-cols-2">
+          <!-- FR : Carte factice en cours de chargement avec quatre lignes pulsantes. | EN: Fake loading card with four pulsing lines. -->
+          <div class="space-y-3 rounded-card border border-border-subtle bg-surface-raised p-5">
+            <!-- FR : Ligne de titre factice. | EN: Fake title line. -->
+            <app-skeleton class="h-4 w-1/2" />
+            <!-- FR : Ligne de valeur factice. | EN: Fake value line. -->
+            <app-skeleton class="h-8 w-2/3" />
+            <!-- FR : Ligne de texte factice pleine largeur. | EN: Full-width fake text line. -->
+            <app-skeleton class="h-3 w-full" />
+            <!-- FR : Seconde ligne de texte factice. | EN: Second fake text line. -->
+            <app-skeleton class="h-3 w-4/5" />
+          </div>
+          <!-- FR : Ligne utilisateur factice avec avatar et deux lignes de texte. | EN: Fake user row with avatar and two text lines. -->
+          <div class="flex items-center gap-3 rounded-card border border-border-subtle bg-surface-raised p-5">
+            <!-- FR : Avatar circulaire factice. | EN: Fake circular avatar. -->
+            <app-skeleton class="size-12 rounded-full" />
+            <!-- FR : Bloc de deux lignes factices. | EN: Two fake lines block. -->
+            <div class="flex-1 space-y-2">
+              <!-- FR : Nom factice. | EN: Fake name. -->
+              <app-skeleton class="h-3 w-1/3" />
+              <!-- FR : Rôle factice. | EN: Fake role. -->
+              <app-skeleton class="h-3 w-2/3" />
+            </div>
+          </div>
+        </div>
+        <!-- FR : État vide explicatif avec icône et action. | EN: Explanatory empty state with icon and action. -->
+        <div class="mt-6">
+          <!-- FR : État vide projetant un lien d'action vers l'accueil. | EN: Empty state projecting an action link to the home page. -->
+          <app-empty-state title="Aucune activité pour le moment" description="Vos prochaines leçons et vos progrès apparaîtront ici dès que vous aurez commencé un module." [iconPath]="emptyStateIconPath">
+            <!-- FR : Lien d'action vers la section parcours de l'accueil. | EN: Action link to the learning path section of the home page. -->
+            <a routerLink="/" fragment="parcours" class="inline-flex h-10 items-center justify-center rounded-control border border-border-strong bg-surface-raised px-4 text-sm font-semibold text-text-strong transition-colors duration-200 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised motion-reduce:transition-none">Découvrir le parcours</a>
+          </app-empty-state>
+        </div>
+      </app-card>
+    </section>
+    <!-- FR : Section aperçus temporaires des layouts AuthLayout et DashboardLayout. | EN: Temporary previews section for the AuthLayout and DashboardLayout. -->
+    <section aria-labelledby="ds-layouts">
+      <!-- FR : Carte conteneur de la section aperçus de layouts. | EN: Card container of the layout previews section. -->
+      <app-card>
+        <!-- FR : Titre de section réel (h2). | EN: Real section heading (h2). -->
+        <h2 cardTitle id="ds-layouts" class="text-base font-semibold text-text-strong">Aperçus des layouts</h2>
+        <!-- FR : Deux liens cartes vers les routes temporaires de prévisualisation. | EN: Two card links to the temporary preview routes. -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <!-- FR : Lien vers l'aperçu de AuthLayout. | EN: Link to the AuthLayout preview. -->
+          <a routerLink="/design-system/preview/auth" class="rounded-card border border-border-subtle p-4 transition-colors duration-200 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised motion-reduce:transition-none">
+            <!-- FR : Nom du layout prévisualisé. | EN: Name of the previewed layout. -->
+            <p class="text-sm font-semibold text-text-strong">Aperçu de AuthLayout</p>
+            <!-- FR : Description du layout d'authentification. | EN: Description of the authentication layout. -->
+            <p class="mt-1 text-sm text-text-body">Panneau de marque à gauche sur grand écran, zone de formulaire centrée de largeur maximale 28rem à droite.</p>
+            <!-- FR : Invitation à ouvrir l'aperçu. | EN: Invitation to open the preview. -->
+            <span class="mt-3 inline-flex text-sm font-semibold text-brand-700 dark:text-brand-300">Ouvrir l'aperçu →</span>
+          </a>
+          <!-- FR : Lien vers l'aperçu de DashboardLayout. | EN: Link to the DashboardLayout preview. -->
+          <a routerLink="/design-system/preview/dashboard" class="rounded-card border border-border-subtle p-4 transition-colors duration-200 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised motion-reduce:transition-none">
+            <!-- FR : Nom du layout prévisualisé. | EN: Name of the previewed layout. -->
+            <p class="text-sm font-semibold text-text-strong">Aperçu de DashboardLayout</p>
+            <!-- FR : Description du layout du tableau de bord. | EN: Description of the dashboard layout. -->
+            <p class="mt-1 text-sm text-text-body">Sidebar de 260 px sur desktop, topbar collante et tiroir mobile accessible avec piège de focus.</p>
+            <!-- FR : Invitation à ouvrir l'aperçu. | EN: Invitation to open the preview. -->
+            <span class="mt-3 inline-flex text-sm font-semibold text-brand-700 dark:text-brand-300">Ouvrir l'aperçu →</span>
+          </a>
+        </div>
+        <!-- FR : Avertissement sur le caractère temporaire des routes de prévisualisation. | EN: Warning about the temporary nature of the preview routes. -->
+        <p class="mt-4 text-xs text-text-muted">Ces deux routes de prévisualisation sont temporaires : elles seront retirées en Phase 3 lorsque les vrais écrans d'authentification et le tableau de bord seront branchés sur leurs layouts.</p>
+      </app-card>
+    </section>
+  </div>
+</div>

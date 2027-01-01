@@ -68,6 +68,7 @@ Ce dossier `docs/` est le **point d'entrée unique** du projet. Il est écrit po
 | — | [README.md](./README.md) | Carte du savoir, parcours, règles d'or | En premier |
 | — | [JOURNAL.md](./JOURNAL.md) | Journal de bord : décisions, état d'avancement, prochaines étapes | À chaque session |
 | — | [journal/](./journal/) | Journal quotidien (modèle + entrées datées) | Chaque jour de travail |
+| — | [phase-2/](./phase-2/README.md) | Guide complet de la Phase 2 + 7 guides d'étape (UI kit, layouts, 404, galerie, SSR) | Après la Phase 1, ou pour refaire la Phase 2 |
 | 01 | [01-comprendre-angular.md](./01-comprendre-angular.md) | Qu'est-ce qu'Angular ? Utilité, marché mondial, comparaison, pourquoi l'apprendre, modèle mental, pièges | Avant de coder |
 | 02 | [02-installation-outils-commandes.md](./02-installation-outils-commandes.md) | Prérequis, CLI `ng`, scripts npm, VS Code, DevTools, cycle de développement, dépannage | Avant le premier `ng serve` |
 | 03 | [03-architecture-arborescence.md](./03-architecture-arborescence.md) | Arborescence actuelle commentée, rôle de chaque fichier, fichiers inutiles/placeholder, architecture cible, flux de bootstrap | Avant de créer un fichier |
@@ -98,7 +99,7 @@ Chaque guide suit une structure stable :
 
 Les blocs de code dans les docs sont **illustratifs** tant que la phase correspondante n'est pas implémentée. Le code réel sera écrit phase par phase, en suivant [le parcours](./11-parcours-apprentissage.md) et [le cahier des charges](./10-projet-fil-rouge.md). Si un extrait de doc et le code divergent, **le code et la documentation officielle Angular v22 font foi** — et on corrige la doc.
 
-> **État réel du dépôt au 1er janvier 2027** : documentation complète, **Phase 1 — Fondations livrée** (TypeScript strict, tokens Tailwind clair/sombre, `Button` + `Spinner`, `PublicLayout`, landing page `Home` prérendue, routage lazy). Les routes `/auth/login` et `/auth/register` sont des pages provisoires en attendant la Phase 3. Prochaine étape : **Phase 2 — Routing avancé, layouts & UI kit** (voir [JOURNAL.md](./JOURNAL.md)).
+> **État réel du dépôt au 1er janvier 2027** : documentation complète, **Phase 1 — Fondations** et **Phase 2 — Routing avancé, layouts & UI kit** livrées. L'application dispose du design system et du kit UI (`Card`, `Alert`, `Badge`, `Avatar` + `InitialsPipe`, `InputField`, `PasswordInput`, `ProgressBar`, `StatCard`, `Skeleton`, `EmptyState`, en plus de `Button`/`Spinner`), des layouts `PublicLayout`, `AuthLayout` et `DashboardLayout`, de la page 404 avec un vrai statut HTTP 404 en SSR, et de la galerie `/design-system`. Les routes `/auth/login` et `/auth/register` restent des pages provisoires (`ComingSoon`, D-011) et les aperçus de layouts sous `/design-system/preview/**` sont temporaires (D-013) en attendant la Phase 3. Prochaine étape : **Phase 3 — Écrans d'authentification (UI + formulaires)** (voir [JOURNAL.md](./JOURNAL.md) et le [guide de la Phase 2](./phase-2/README.md)).
 
 ---
 
@@ -157,4 +158,4 @@ Pour éviter toute ambiguïté, voici les noms fixés (détails et justification
 
 ## 9. Prochaine action
 
-> La Phase 1 est terminée : lisez [le journal de la Phase 1](./journal/2027-01-01-phase-1-fondations.md), puis lancez `npm start` pour explorer la page d'accueil. Ensuite, ouvrez [le journal de bord](./JOURNAL.md) et attaquez la **Phase 2 — Routing avancé, layouts & UI kit** du [parcours](./11-parcours-apprentissage.md).
+> Les Phases 1 et 2 sont terminées : lisez [le journal de la Phase 2](./journal/2027-01-01-phase-2-routing-ui-kit.md) et parcourez les [guides Phase 2](./phase-2/README.md), puis lancez `npm start` pour explorer `/` et `/design-system` (ainsi que les aperçus temporaires des layouts). Ensuite, ouvrez [le journal de bord](./JOURNAL.md) et attaquez la **Phase 3 — Écrans d'authentification (UI + formulaires)** du [parcours](./11-parcours-apprentissage.md).

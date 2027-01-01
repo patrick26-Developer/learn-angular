@@ -1,0 +1,25 @@
+<!-- FR : Carte statistique avec bordure, coins arrondis et pleine hauteur dans une grille. | EN: Statistic card with border, rounded corners and full height inside a grid. -->
+<div class="h-full rounded-card border border-border-subtle bg-surface-raised p-5 shadow-card">
+  <!-- FR : Ligne supérieure associant la liste de description et l'icône décorative. | EN: Top row pairing the description list and the decorative icon. -->
+  <div class="flex items-start justify-between gap-4">
+    <!-- FR : Liste de description sémantique : terme (label) puis définition (valeur). | EN: Semantic description list: term (label) then definition (value). -->
+    <dl class="min-w-0">
+      <!-- FR : Libellé de la statistique. | EN: Statistic label. -->
+      <dt class="text-sm font-medium text-text-muted">{{ label() }}</dt>
+      <!-- FR : Valeur principale mise en avant. | EN: Highlighted main value. -->
+      <dd class="mt-1 text-2xl font-bold tracking-tight text-text-strong">{{ value() }}</dd>
+    </dl>
+    <!-- FR : Icône décorative affichée uniquement si un tracé est fourni. | EN: Decorative icon displayed only when a path is provided. -->
+    @if (iconPath()) {
+      <!-- FR : Pastille d'icône dégradée douce, masquée aux lecteurs d'écran. | EN: Soft tinted icon badge, hidden from screen readers. -->
+      <span class="flex size-10 shrink-0 items-center justify-center rounded-control bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200" aria-hidden="true">
+        <!-- FR : Icône SVG décorative de la statistique. | EN: Decorative SVG icon of the statistic. -->
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="iconPath()" /></svg>
+      </span>
+    }
+  </div>
+  <!-- FR : Précision optionnelle affichée sous la valeur quand elle est fournie. | EN: Optional detail displayed under the value when provided. -->
+  @if (detail()) {
+    <p class="mt-3 text-xs text-text-muted">{{ detail() }}</p>
+  }
+</div>

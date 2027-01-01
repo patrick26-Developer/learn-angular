@@ -1,0 +1,10 @@
+<!-- FR : Pastille de texte colorée ; l'information reste portée par le libellé, jamais par la couleur seule. | EN: Colored text pill; information is always carried by the label, never by color alone. -->
+<span [class]="classes()">
+  <!-- FR : Point décoratif optionnel qui hérite de la couleur du texte pour rester contrasté. | EN: Optional decorative dot inheriting the text color to stay contrasted. -->
+  @if (dot()) {
+    <!-- FR : Point coloré masqué aux lecteurs d'écran car purement décoratif. | EN: Colored dot hidden from screen readers because it is purely decorative. -->
+    <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+  }
+  <!-- FR : Texte du badge projeté par l'appelant. | EN: Badge text projected by the caller. -->
+  <ng-content />
+</span>
